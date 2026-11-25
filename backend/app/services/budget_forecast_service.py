@@ -26,14 +26,10 @@ from app.core.app_clock import app_today
 from app.models.transaction import Transaction
 from app.models.user import User
 from app.schemas.budget import BudgetCategoryForecast, BudgetForecast
-from app.services._query_filters import counts_as_user_pnl, reporting_date_col
+from app.services._query_filters import counts_as_user_pnl_row, reporting_date_col
 from app.services.admin_service import get_credit_card_accounting_mode
 from app.services.budget_service import get_budget_vs_actual
-from app.services.dashboard_service import (
-    _counts_as_user_pnl_row,
-    _get_forecast_transactions,
-    _get_recurring_projections,
-)
+from app.services.dashboard_service import _get_forecast_transactions, _get_recurring_projections
 from app.services.fx_rate_service import convert
 from app.core.config import get_settings
 
@@ -44,6 +40,18 @@ LOOKBACK_MONTHS = 6
 # The same bill again: an amount within 10% around the same day of the month.
 AMOUNT_TOLERANCE = Decimal("0.10")
 DAY_TOLERANCE = 5
+
+
+def _counts_as_user_pnl_row(tx: Transaction) -> bool:
+    """Python equivalent of the user P/L filter for loaded forecast rows."""
+    category = tx.category
+    return not (
+        tx.transfer_pair_id
+        or tx.is_ignored
+        or tx.exclude_from_pnl
+        or tx.source == "settlement"
+        or (category and (category.treat_as_transfer or category.is_ignored))
+    )
 
 
 @dataclass
@@ -127,7 +135,7 @@ async def _payments(
             report_date >= month,
             report_date < _month_end(month),
             report_date <= app_today(),
-            counts_as_user_pnl(),
+            counts_as_user_pnl_row(),
         )
     )
     return [
@@ -306,7 +314,7 @@ async def get_budget_forecast(
             report_date >= month,
             report_date < _month_end(month),
             report_date <= today,
-            counts_as_user_pnl(),
+            counts_as_user_pnl_row(),
         )
     )
     for category_id, booked, kind, amount in net_result.all():

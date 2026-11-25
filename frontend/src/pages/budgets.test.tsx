@@ -19,6 +19,27 @@ vi.mock('@/contexts/workspace-context', () => ({ useWorkspace: () => ({ canWrite
 vi.mock('@/hooks/use-privacy-mode', () => ({
   usePrivacyMode: () => ({ mask: (value: string) => value, privacyMode: false, MASK: '••••' }),
 }))
+const toasts = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }))
+// The spies forward to sonner's real toast, and a test renders its real
+// Toaster, so what the user would read is asserted on the screen and not only
+// on the mock.
+vi.mock('sonner', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('sonner')>()
+  return {
+    ...actual,
+    toast: {
+      ...actual.toast,
+      success: vi.fn((...args: Parameters<typeof actual.toast.success>) => {
+        toasts.success(...args)
+        return actual.toast.success(...args)
+      }),
+      error: vi.fn((...args: Parameters<typeof actual.toast.error>) => {
+        toasts.error(...args)
+        return actual.toast.error(...args)
+      }),
+    },
+  }
+})
 
 function category(id: string, name: string, is_hidden = false): Category {
   return { id, user_id: 'u', group_id: 'g', name, icon: 'circle-help', color: '#000', is_system: false, is_hidden, treat_as_transfer: false, is_ignored: false }

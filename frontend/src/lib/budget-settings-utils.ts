@@ -1,5 +1,33 @@
 import type { Budget } from '@/types'
+import type { BudgetVsActual } from '@/types'
 import { parseAmountInput } from '@/lib/format'
+
+type DecimalAmount = number | string
+type BudgetVsActualApiRow = Omit<BudgetVsActual, 'budget_amount' | 'actual_amount' | 'projected_amount' | 'prev_month_amount' | 'projected_prev_month_amount' | 'percentage_used'> & {
+  budget_amount: DecimalAmount | null
+  actual_amount: DecimalAmount
+  projected_amount: DecimalAmount
+  prev_month_amount: DecimalAmount
+  projected_prev_month_amount: DecimalAmount
+  percentage_used: DecimalAmount | null
+}
+
+export function normalizeBudgetComparisonRows(rows: BudgetVsActualApiRow[]): BudgetVsActual[] {
+  return rows.map((row) => ({
+    ...row,
+    budget_amount: row.budget_amount === null ? null : Number(row.budget_amount),
+    actual_amount: Number(row.actual_amount),
+    projected_amount: Number(row.projected_amount),
+    prev_month_amount: Number(row.prev_month_amount),
+    projected_prev_month_amount: Number(row.projected_prev_month_amount),
+    percentage_used: row.percentage_used === null ? null : Number(row.percentage_used),
+  }))
+}
+
+/** A budget's limit in the viewer's display currency (the API sends decimals as strings). */
+export function budgetDisplayAmount(budget: Budget): number {
+  return Number(budget.amount_primary ?? budget.amount)
+}
 
 export type BudgetOperation =
   | { type: 'create'; data: { category_id: string; amount: number; month: string; is_recurring: boolean } }
@@ -45,8 +73,8 @@ export function planBudgetChange({
   series?: Budget[]
   month: string
 }): BudgetOperation[] {
-  // The API sends decimals as strings.
-  const currentAmount = Number(current?.amount ?? 0)
+  // What the editor shows, so an untouched limit plans no change.
+  const currentAmount = current ? budgetDisplayAmount(current) : 0
   if (amount > 0 && currentAmount === amount && current?.is_recurring === recurring) return []
 
   if (amount === 0) {

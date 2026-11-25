@@ -156,7 +156,7 @@ async def test_edit_and_delete_recompute_linked_contribution(
         date=date(2026, 5, 1),
         type="debit",
         status="posted",
-        source="sync",
+        source="manual",
         asset_contribution_asset_id=asset.id,
     )
     session.add_all([asset, tx])
