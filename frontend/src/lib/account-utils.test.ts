@@ -98,14 +98,18 @@ describe('sumAccountsTotal', () => {
 })
 
 describe('sidebarAccounts', () => {
-  it('leaves loans out of the sidebar list', () => {
+  it('includes loans in the sidebar list so their balances can be seen', () => {
     const accounts = [
       { id: 'checking', type: 'checking' },
       { id: 'card', type: 'credit_card' },
       { id: 'mortgage', type: 'loan' },
     ]
 
-    expect(sidebarAccounts(accounts).map((account) => account.id)).toEqual(['checking', 'card'])
+    expect(sidebarAccounts(accounts).map((account) => account.id)).toEqual([
+      'checking',
+      'card',
+      'mortgage',
+    ])
   })
 })
 

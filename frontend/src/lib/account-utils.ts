@@ -23,11 +23,11 @@ export function sumAccountBalances(
 }
 
 /**
- * The accounts the sidebar lists. Loans and financing are long-term debt, not
- * money to move day to day: they live on the Accounts page and in net worth.
+ * The accounts the sidebar lists, including loans so their negative balances
+ * are visible. `sumAccountsTotal` separately excludes loans from the total.
  */
 export function sidebarAccounts<T extends Pick<Account, 'type'>>(accounts: readonly T[]): T[] {
-  return accounts.filter((account) => account.type !== 'loan')
+  return [...accounts]
 }
 
 /**
@@ -107,6 +107,25 @@ export function sortAccountsByAbsoluteBalance<
     const leftBalance = Number(getBalance(left)) || 0
     const rightBalance = Number(getBalance(right)) || 0
     return Math.abs(rightBalance) - Math.abs(leftBalance)
+  })
+}
+
+/**
+ * Return a presentation-only copy ordered from the highest balance to the
+ * lowest, so positive balances appear before debts in the sidebar.
+ */
+export function sortAccountsByBalanceDescending<
+  T extends { current_balance?: number | string | null },
+>(
+  accounts: readonly T[],
+  getBalance: (account: T) => number | string | null | undefined = (
+    account,
+  ) => account.current_balance,
+): T[] {
+  return [...accounts].sort((left, right) => {
+    const leftBalance = Number(getBalance(left)) || 0
+    const rightBalance = Number(getBalance(right)) || 0
+    return rightBalance - leftBalance
   })
 }
 
