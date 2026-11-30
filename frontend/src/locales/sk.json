@@ -252,10 +252,13 @@
       "dateFormatYmdDesc": "Poradie ISO, napr. 2026-06-04.",
       "numberFormatCommaDot": "1,000.00",
       "accountingCash": "Hotovostný princíp",
-      "dateFormatMdyDesc": "Najprv mesiac, napr. 06/04/2026."
+      "dateFormatMdyDesc": "Najprv mesiac, napr. 06/04/2026.",
+      "managedTitle": "Túto inštanciu spravuje Securo",
+      "managedDesc": "Nastavenia inštancie na tejto stránke určuje prevádzkovateľ inštancie. Platia pre všetkých a nedajú sa tu meniť.",
+      "managedReadOnly": "Nastavené Securo"
     },
     "users": {
-      "confirmDeleteDesc": "Používateľ {{email}} a všetky jeho dáta budú natrvalo vymazané. Túto akciu nie je možné vrátiť späť.",
+      "confirmDeleteDesc": "Používateľ {{email}} a pracovné priestory, ku ktorým má prístup iba on, budú natrvalo vymazané. To, čo pridal do pracovných priestorov iných ľudí, zostane zachované. Túto akciu nie je možné vrátiť späť.",
       "created": "Používateľ vytvorený",
       "resetPassword": "Resetovať heslo",
       "inactive": "Neaktívny",
@@ -278,7 +281,41 @@
       "status": "Stav",
       "searchPlaceholder": "Hľadať používateľov...",
       "deleted": "Používateľ vymazaný",
-      "empty": "Nenašli sa žiadni používatelia"
+      "empty": "Nenašli sa žiadni používatelia",
+      "soleOwner": "„{{workspace}}“ má ďalších členov a žiadneho ďalšieho vlastníka. Pred vymazaním tohto používateľa urob jedného z nich vlastníkom alebo ich odstráň.",
+      "reason": "Dôvod",
+      "reasonPlaceholder": "Prečo sa táto zmena robí?",
+      "reasonHint": "Zaznamená sa do protokolu prístupov a zobrazí sa dotknutému účtu.",
+      "pending": "Čaká",
+      "pendingEmail": "Požadované {{email}}, čaká na majiteľa",
+      "emailPendingHint": "Adresa sa zmení až po potvrdení majiteľom."
+    },
+    "email": {
+      "title": "E-mail",
+      "enabled": "E-mail je zapnutý",
+      "disabled": "E-mail je vypnutý",
+      "description": "Ako odchádzajú e-maily na obnovenie hesla. Poskytovateľ a odosielateľ pochádzajú z konfigurácie servera.",
+      "disabledNote": "Zapnite EMAIL_ENABLED na serveri, aby sa posielali odkazy na obnovenie.",
+      "provider": "Poskytovateľ",
+      "providerSmtp": "Server SMTP",
+      "providerResend": "Resend",
+      "sender": "Odosielateľ",
+      "senderMissing": "Nenastavené",
+      "templatesTitle": "Správa na obnovenie",
+      "templatesDescription": "To, čo človek číta. Premenné: {app_name}, {link} a {minutes}; {link} musí byť sám na vlastnom riadku a nič iné nesmie byť odkaz.",
+      "subject": "Predmet",
+      "body": "Telo",
+      "linkRequired": "Telo musí obsahovať {link}.",
+      "linkInSubject": "Predmet nesmie obsahovať {link} ani adresu.",
+      "linkOnce": "Telo musí obsahovať {link} presne raz.",
+      "linkAlone": "Premenná {link} musí byť sama na vlastnom riadku.",
+      "otherLink": "Správa nesmie viesť nikam inam než na {link}.",
+      "restoreDefault": "Obnoviť predvolený text",
+      "save": "Uložiť šablóny",
+      "saved": "Šablóny uložené",
+      "saveFailed": "Šablóny sa nepodarilo uložiť",
+      "languageEn": "Angličtina",
+      "languagePt": "Portugalčina"
     }
   },
   "dashboard": {
@@ -1051,7 +1088,15 @@
     "exported": "Export pravidiel stiahnutý",
     "selectInvestmentAsset": "Vybrať investičné aktívum...",
     "sortLabel": "Zoradiť podľa",
-    "selectCategory": "Vybrať kategóriu..."
+    "selectCategory": "Vybrať kategóriu...",
+    "scanForTransfers": "Hľadať prevody",
+    "scanningForTransfers": "Hľadanie...",
+    "confirmScanForTransfers": "Prehľadať celú históriu a spárovať prevody medzi rôznymi účtami? Prevody, ktoré ste rozpojili ručne, sa môžu spárovať znova. Pri veľkej histórii to môže chvíľu trvať.",
+    "transferScanCreated_one": "Vytvorený {{count}} pár prevodov",
+    "transferScanCreated_few": "Vytvorené {{count}} páry prevodov",
+    "transferScanCreated_many": "Vytvorené {{count}} párov prevodov",
+    "transferScanCreated_other": "Vytvorené {{count}} párov prevodov",
+    "transferScanNone": "Nenašli sa žiadne nové páry prevodov"
   },
   "settings": {
     "preferences": "Predvoľby",
@@ -1209,7 +1254,9 @@
     "surplus": "Prebytok",
     "intervalYearly": "R",
     "otherAssets": "Iné aktíva",
-    "runwayNegativeOn": "Zostatok bude záporný {{date}}"
+    "runwayNegativeOn": "Zostatok bude záporný {{date}}",
+    "range3y": "3R",
+    "range5y": "5R"
   },
   "common": {
     "name": "Názov",
@@ -1257,7 +1304,8 @@
     "showLess": "Zobraziť menej",
     "previous": "Predchádzajúca",
     "useEmoji": "Použiť toto emoji",
-    "showMore_few": "+{{count}} ďalšie"
+    "showMore_few": "+{{count}} ďalšie",
+    "databaseBusy": "Inštancia dosiahla limit databázových pripojení. Skúste to o chvíľu znova."
   },
   "invoices": {
     "direction": {
@@ -2021,10 +2069,10 @@
     "globalChat": {
       "selectAgent": "Vybrať agenta",
       "history": "Nedávne konverzácie",
-      "title": "Chat",
+      "title": "Agent",
       "empty": "Vyber si agenta a začni konverzáciu so svojimi finančnými dátami.",
       "noConversations": "Zatiaľ žiadne konverzácie.",
-      "openHint": "Otvoriť chat",
+      "openHint": "Otvoriť agenta",
       "openSettings": "Nastavenia agenta",
       "openAgents": "Prejsť na agentov",
       "backToChat": "Späť na chat"
@@ -2403,7 +2451,11 @@
     "groupOwnerOwes": "Vlastník skupiny dlhuje {{name}}",
     "willLinkToUser": "Prepojí sa s existujúcim používateľom Securo {{email}}",
     "isSelf": "To som ja",
-    "searchTransaction": "Hľadať transakcie podľa popisu..."
+    "searchTransaction": "Hľadať transakcie podľa popisu...",
+    "linkableHint": "Prepojiť sa dá len tá časť prichádzajúcej platby, ktorá ešte nebola vrátená.",
+    "errorExceedsAmount": "Vyrovnania prepojené s touto prichádzajúcou platbou by presiahli jej sumu.",
+    "errorOnlyReceiver": "Prichádzajúcu transakciu môže prepojiť len ten, kto peniaze prijíma.",
+    "errorReceiverCurrency": "Vyberte svoju vlastnú prichádzajúcu transakciu v mene vyrovnania."
   },
   "recurring": {
     "frequency": "Frekvencia",
@@ -2763,7 +2815,7 @@
     "bulkAddToGroupSubmit": "Pridať do skupiny",
     "calendarProjected": "Očakávané",
     "markPaid": "Označiť ako zaplatené",
-    "saveMortgageAllocation": "Uložiť rozpis hypotéky",
+    "saveMortgageAllocation": "Uložiť rozpis úveru",
     "colAttachments": "Súbory",
     "linkTransferTo": "Na",
     "resetColumns": "Obnoviť predvolené",
@@ -2864,7 +2916,8 @@
     "installmentScopeFuture": "Túto a budúce",
     "flagClearDate": "Vymazať dátum",
     "reportingDatePlaceholder": "Vybrať dátum (voliteľné)",
-    "calendar": "Kalendár"
+    "calendar": "Kalendár",
+    "calendarMonthOutOfRange": "Tento mesiac je príliš ďaleko od dneška."
   },
   "documentAi": {
     "reading": "Čítame dokument…",
@@ -3264,7 +3317,19 @@
     "passkeyWaiting": "Čaká sa na tvoje zariadenie...",
     "register": "Vytvoriť účet",
     "passkeysCleanupDescription": "Lokálne prihlásenie je vypnuté. Uložené prístupové kľúče môžete odstrániť, ale nemôžete pridávať nové.",
-    "passwordMismatch": "Heslá sa nezhodujú"
+    "passwordMismatch": "Heslá sa nezhodujú",
+    "forgotPasswordDescription": "Zadajte e-mail svojho účtu a pošleme vám odkaz na výber nového hesla.",
+    "sendResetLink": "Odoslať odkaz na obnovenie",
+    "resetSentTitle": "Skontrolujte svoj e-mail",
+    "resetSentBody": "Ak účet pre {{email}} existuje, odkaz na obnovenie je na ceste. Čoskoro vyprší.",
+    "resetUnavailable": "Obnovenie hesla e-mailom nie je v tejto inštancii zapnuté. Obráťte sa na správcu.",
+    "resetRequestError": "Odkaz na obnovenie sa nepodarilo odoslať. Skúste to znova.",
+    "resetPasswordDescription": "Zvoľte nové heslo pre svoj účet.",
+    "resetPasswordRejected": "Nové heslo nebolo prijaté. Použite aspoň 8 znakov a skúste to znova.",
+    "resetTokenMissing": "Tento odkaz je neúplný. Otvorte znova odkaz z e-mailu na obnovenie alebo požiadajte o nový.",
+    "resetTokenInvalid": "Tento odkaz na obnovenie je neplatný alebo vypršal. Požiadajte o nový.",
+    "passwordTooLong": "Heslo môže mať najviac 72 znakov",
+    "resetPassword": "Obnoviť heslo"
   },
   "update": {
     "autoCheckToggle": "Automaticky kontrolovať nové aktualizácie",
@@ -4009,7 +4074,79 @@
     "valueDeleted": "Hodnota vymazaná",
     "addBuys": "pridať nákupy",
     "editTransaction": "Upraviť transakciu",
-    "noWallet": "Bez peňaženky"
+    "noWallet": "Bez peňaženky",
+    "colDates": "Obdobie",
+    "colAvgBuyPrice": "Priem. nákup",
+    "colAvgSellPrice": "Priem. predaj",
+    "colInvested": "Investované",
+    "colProceeds": "Tržby",
+    "colResult": "Výsledok",
+    "soldRealized": "Realizované",
+    "soldTotalsTitle": "Realizovaný výsledok pri priemernej cene, spočítaný po menách bez prepočtu",
+    "txSyncedHint": "Importované z vašej banky. Synchronizácia tento obchod udržiava aktuálny, preto ho tu nemožno upraviť.",
+    "reorderWallet": "Potiahnutím zmeníte poradie: {{name}}",
+    "moveWalletUp": "Posunúť nahor",
+    "moveWalletDown": "Posunúť nadol",
+    "tabPerformance": "Výkonnosť",
+    "performanceTitle": "Výkonnosť portfólia",
+    "performanceDescription": "Pozrite si, ako sa vašim investíciám darilo v priebehu času.",
+    "performancePeriod": "Obdobie",
+    "performanceCompare": "Porovnať",
+    "performanceMethodology": "Ako sa počítajú výnosy",
+    "performanceRemoveBenchmark": "Odstrániť {{name}}",
+    "performancePercentagePoints": "{{value}} p. b.",
+    "performanceExcessLabel": "Portfólio v porovnaní s indexom",
+    "performanceSelectionCount": "Vybrané: {{count}}",
+    "performanceScope": "Rozsah portfólia",
+    "performanceAllAssets": "Celé portfólio",
+    "performanceCustomAssets": "Peňaženky alebo aktíva",
+    "performanceSelectAssets": "Vyberte peňaženky a aktíva",
+    "performanceBenchmarks": "Referenčné indexy",
+    "performanceAddBenchmark": "Vyhľadajte a pridajte ďalší benchmark.",
+    "performanceBenchmarkLimit": "Naraz možno porovnať najviac päť benchmarkov.",
+    "performanceNoSelection": "Na výpočet výkonnosti vyberte aspoň jednu peňaženku alebo aktívum.",
+    "performanceExcessVs": "Nadvýnos",
+    "benchmarkSearchPlaceholder": "Vyhľadať index, ETF, akciu alebo kryptomenu podľa názvu alebo symbolu…",
+    "benchmarkSearchHint": "Porovnajte svoje portfólio s indexmi, ETF, fondmi, akciami alebo kryptomenami, ako sú S&P 500, Ibovespa alebo Bitcoin.",
+    "benchmarkNoResults": "Nenašli sa žiadne zodpovedajúce benchmarky.",
+    "changeBenchmark": "Zmeniť referenčný index",
+    "portfolioReturn": "Hrubý výnos portfólia",
+    "benchmarkReturn": "Výnos referenčného indexu",
+    "excessReturn": "Nadvýnos",
+    "performanceNoData": "Pre toto obdobie nie je k dispozícii dostatočná história portfólia.",
+    "performanceNoPortfolio": "Aktívna kolekcia nemá žiadne investičné peňaženky na porovnanie.",
+    "performanceLoadError": "Nepodarilo sa načítať údaje o výkonnosti.",
+    "performanceSourceError": "Chyba v zdroji údajov. Skúste to znova.",
+    "performanceSourceRateLimited": "Zdroj údajov obmedzuje požiadavky. Skúste to znova neskôr.",
+    "performanceSourceNoData": "Zdroj údajov nevrátil históriu pre toto obdobie.",
+    "performanceSourceNoFxRate": "Zatiaľ nie je uložený žiadny výmenný kurz na prevod tohto indexu na menu vášho portfólia.",
+    "performanceRetryBenchmark": "Skúsiť znova: {{name}}",
+    "performanceViewSave": "Uložiť zobrazenie",
+    "performanceViewNamePlaceholder": "Pomenujte tento výber (napr. Dôchodok)",
+    "performanceViewUpdate": "Aktualizovať „{{name}}“",
+    "performanceViewDelete": "Odstrániť „{{name}}“",
+    "performanceViewSaved": "Zobrazenie „{{name}}“ uložené",
+    "performanceViewDeleted": "Zobrazenie „{{name}}“ odstránené",
+    "performanceViewSaveError": "Zobrazenie sa nepodarilo uložiť",
+    "performanceViewGone": "Zobrazenie „{{name}}“ už neexistuje. Výber zostal zachovaný, môžete ho uložiť ako nové zobrazenie.",
+    "performanceSelectedPeriod": "Vybrané obdobie",
+    "performanceClearSelection": "Zrušiť výber",
+    "performanceDragHint": "Potiahnutím po grafe zobrazíte výnos za ľubovoľné obdobie.",
+    "performanceChartLabel": "Graf výkonnosti portfólia",
+    "performanceKeyboardHint": "Keď je graf aktívny, šípkami meníte dátum, klávesom Enter alebo medzerníkom označíte začiatok a potom koniec obdobia a klávesom Esc výber zrušíte.",
+    "performanceRangeStartMarked": "Začiatok obdobia označený k {{date}}. Prejdite na koncový dátum a stlačte Enter alebo medzerník.",
+    "performanceBenchmarkFrom": "od {{date}}",
+    "performanceCashFlowHint": "Časovo vážený hrubý výnos: zmena v každom období očistená o vklady a výbery, zložená. Vklady a výbery sa nikdy nepočítajú ako zisk ani strata.",
+    "performanceDashboardHint": "Minulé hodnoty sa tu môžu líšiť od prehľadu. Po importe obchodov z nich stránka Aktíva znova zostaví históriu prepojenej investície a táto karta meria hrubé hodnoty pred daňou z príjmu. Prehľad ponecháva zostatky, ktoré banka nahlásila k jednotlivým dňom.",
+    "performanceBenchmarkCurrencyHint": "Indexy kótované v inej mene sa prepočítavajú na menu vášho portfólia kurzom daného dňa, takže ich výnos zahŕňa pohyb meny, rovnako ako pri vašich vlastných zahraničných investíciách.",
+    "performanceTradeImportHint": "Importujte históriu nákupov a odkupov svojich prepojených investícií, aby výnos presne sledoval každý obchod. Import sa začne pri ďalšej synchronizácii a pridá požiadavky k vašim bankovým pripojeniam.",
+    "performanceTradeImportAction": "Importovať obchody",
+    "performanceTradeImportEnabled": "Obchody sa naimportujú pri ďalšej synchronizácii.",
+    "performanceTradeImportError": "Import obchodov sa nepodarilo zapnúť.",
+    "performanceTradeImportIssues": "Transakcie týchto investícií sa nepodarilo importovať, preto sa ich výnos odhaduje z hodnôt, ktoré hlási banka:",
+    "performanceTradeImportIncomplete": "Neúplná história",
+    "performanceTradeImportNoHistory": "Banka neposkytla históriu",
+    "performanceTradeImportRetry": "Skúsiť znova"
   },
   "accounts": {
     "reconnect": "Znovu prepojiť",
@@ -4455,5 +4592,151 @@
     "payoff": "Splatenie podľa zmluvy",
     "colPayment": "Splátka",
     "ahead": "{{amount}} vpred oproti zmluve"
+  },
+  "goalChart": {
+    "region": "Pokrok cieľa {{name}}",
+    "title": "História a prognóza",
+    "historyFailed": "Históriu sa nepodarilo načítať. Prognóza používa aktuálnu sumu cieľa.",
+    "retry": "Skúsiť znova",
+    "loading": "Načítava sa história…",
+    "hidden": "Graf je v režime súkromia skrytý",
+    "chartLabel": "História a prognóza cieľa {{name}} v mene {{currency}}",
+    "target": "Cieľová suma",
+    "today": "Dnes",
+    "deadline": "Termín",
+    "actual": "Historická suma",
+    "projected": "Prognóza",
+    "current": "Aktuálna suma",
+    "notes": {
+      "missing": "Pre toto obdobie nebola vrátená žiadna použiteľná história.",
+      "currency": "História nie je dostupná v mene tohto cieľa. Prognóza používa aktuálnu sumu cieľa; nepredpokladá sa žiadny výmenný kurz."
+    }
+  },
+  "notifications": {
+    "title": "Oznámenia",
+    "unread": "Neprečítané",
+    "unreadLabel": "Oznámenia, neprečítaných: {{number}}",
+    "markAllRead": "Označiť všetko ako prečítané",
+    "empty": "Nič nevyžaduje vašu pozornosť.",
+    "loadError": "Oznámenia sa nepodarilo načítať.",
+    "connection": {
+      "title": "Synchronizácia sa zastavila: {{name}}",
+      "rateLimited": "Banka opakovane dosahuje denný limit."
+    },
+    "recurring": {
+      "title": "Nevytvorené: {{name}}",
+      "detail": "Splatnosť bola {{date}}. Skontrolujte účet a nastavenia."
+    },
+    "budget": {
+      "close": "{{name}}: využitých {{percent}} % rozpočtu",
+      "reached": "{{name}}: rozpočet vyčerpaný",
+      "detail": "{{actual}} z {{budget}}"
+    },
+    "backup": {
+      "title": "Plánovaná záloha zlyhala",
+      "detail": "Posledný pokus bol {{date}}. Securo to skúsi znova."
+    },
+    "seeAll": "Zobraziť všetky oznámenia",
+    "markRead": "Označiť ako prečítané",
+    "loadMore": "Načítať ďalšie",
+    "filter": {
+      "all": "Všetky",
+      "unread": "Neprečítané"
+    },
+    "emptyFilter": {
+      "all": "Zatiaľ žiadne oznámenia.",
+      "unread": "Nie je čo čítať."
+    },
+    "flag": {
+      "title": "Zmeškané pripomienky: {{number}}",
+      "detail": "Označené transakcie po dátume pripomienky."
+    },
+    "match": {
+      "title": "Zhody na kontrolu: {{number}}",
+      "detail": "Securo našlo možné zhody a potrebuje vašu odpoveď."
+    },
+    "invoice": {
+      "title": "{{name}}: faktúra po splatnosti",
+      "detail": "{{amount}}, splatnosť {{date}}."
+    },
+    "preferences": {
+      "title": "Predvoľby",
+      "hint": "Vyberte, o čom chcete v tomto priestore vedieť. Ostatní členovia si ponechajú vlastné voľby.",
+      "saveError": "Voľbu sa nepodarilo uložiť.",
+      "loadError": "Predvoľby sa nepodarilo načítať."
+    },
+    "kind": {
+      "connection_error": {
+        "label": "Pripojenia",
+        "hint": "Banka alebo plugin sa prestali synchronizovať."
+      },
+      "budget_threshold": {
+        "label": "Rozpočty",
+        "hint": "Rozpočet dosiahol 80 % alebo 100 %."
+      },
+      "recurring_failed": {
+        "label": "Opakované",
+        "hint": "Opakovaná transakcia nebola vytvorená."
+      },
+      "flag_overdue": {
+        "label": "Pripomienky",
+        "hint": "Označená transakcia prekročila dátum pripomienky."
+      },
+      "reconciliation_pending": {
+        "label": "Zhody na kontrolu",
+        "hint": "Securo našlo možné zhody a potrebuje vašu odpoveď."
+      },
+      "invoice_overdue": {
+        "label": "Faktúry",
+        "hint": "Faktúra klientovi je po splatnosti."
+      },
+      "group_expense": {
+        "label": "Zdieľané výdavky",
+        "hint": "Niekto pridá alebo zmení výdavok zdieľaný s vami v skupine."
+      },
+      "group_settlement": {
+        "label": "Platby v skupinách",
+        "hint": "Niekto v skupine zaznamená platbu vám alebo od vás."
+      },
+      "backup_failed": {
+        "label": "Zálohy",
+        "hint": "Plánovaná záloha zlyhala."
+      }
+    },
+    "group": {
+      "added": "{{actor}}: pridané {{name}}",
+      "changed": "{{actor}}: zmenené {{name}}",
+      "batch": "{{actor}}: pridané zdieľané výdavky: {{number}}",
+      "share": "Váš podiel v skupine {{group}}: {{amount}}",
+      "paid": "{{actor}}: zaznamenaná platba"
+    }
+  },
+  "accessLog": {
+    "title": "Protokol prístupov",
+    "description": "Každá administratívna akcia na vašom účte a na členoch pracovných priestorov, ktoré vlastníte.",
+    "empty": "Nie sú zaznamenané žiadne administratívne akcie.",
+    "actionUpdate": "Účet zmenený",
+    "actionDelete": "Účet odstránený",
+    "actionOther": "Účet zmenený",
+    "by": "Vykonal {{email}}",
+    "target": "Účet {{email}}",
+    "ip": "IP {{ip}}",
+    "loadMore": "Načítať ďalšie",
+    "loadError": "Protokol prístupov sa nepodarilo načítať.",
+    "emailChange": "Adresa {{from}} → {{to}}",
+    "emailPending": "čaká na potvrdenie majiteľa účtu",
+    "otherChanges": "Zmenené aj: {{fields}}"
+  },
+  "emailChange": {
+    "title": "Zmena e-mailovej adresy",
+    "description": "Správca požiadal o zmenu adresy vášho účtu na {{email}}. Kým nepotvrdíte, účet si ponechá aktuálnu adresu.",
+    "accept": "Prijať novú adresu",
+    "decline": "Ponechať aktuálnu adresu",
+    "accepted": "Váš účet teraz používa {{email}}",
+    "declined": "Účet si ponechá aktuálnu adresu",
+    "unavailable": "Táto adresa už nie je dostupná",
+    "failed": "Vaše rozhodnutie sa nepodarilo uložiť",
+    "replaced": "Administrátor poslal novú žiadosť. Pred prijatím skontrolujte novú adresu",
+    "withdrawn": "Žiadosť bola stiahnutá. Váš účet si ponechá aktuálnu adresu"
   }
 }

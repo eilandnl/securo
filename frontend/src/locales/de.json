@@ -250,10 +250,13 @@
       "dateFormatYmdDesc": "ISO-Reihenfolge, z.B. 2026-06-04.",
       "numberFormatCommaDot": "1,000.00",
       "accountingCash": "Ist-Versteuerung (Cash-Basis)",
-      "dateFormatMdyDesc": "Monat zuerst, z.B. 06/04/2026."
+      "dateFormatMdyDesc": "Monat zuerst, z.B. 06/04/2026.",
+      "managedTitle": "Diese Instanz wird von Securo verwaltet",
+      "managedDesc": "Die Einstellungen der Instanz auf dieser Seite legt der Betreiber der Instanz fest. Sie gelten für alle und können hier nicht geändert werden.",
+      "managedReadOnly": "Von Securo konfiguriert"
     },
     "users": {
-      "confirmDeleteDesc": "Dadurch wird der Benutzer {{email}} und all seine Daten dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "confirmDeleteDesc": "Dadurch werden der Benutzer {{email}} und die Workspaces, auf die nur er Zugriff hat, dauerhaft gelöscht. Was er in Workspaces anderer Personen hinzugefügt hat, bleibt erhalten. Diese Aktion kann nicht rückgängig gemacht werden.",
       "created": "Benutzer erstellt",
       "resetPassword": "Passwort zurücksetzen",
       "inactive": "Inaktiv",
@@ -276,7 +279,41 @@
       "status": "Status",
       "searchPlaceholder": "Benutzer suchen...",
       "deleted": "Benutzer gelöscht",
-      "empty": "Keine Benutzer gefunden"
+      "empty": "Keine Benutzer gefunden",
+      "soleOwner": "„{{workspace}}“ hat weitere Mitglieder und keinen weiteren Besitzer. Mache eines davon zum Besitzer oder entferne sie, bevor du diesen Benutzer löschst.",
+      "reason": "Grund",
+      "reasonPlaceholder": "Warum wird diese Änderung vorgenommen?",
+      "reasonHint": "Wird im Zugriffsprotokoll erfasst und dem betroffenen Konto angezeigt.",
+      "pending": "Wartet",
+      "pendingEmail": "Angefragt: {{email}}, wartet auf den Inhaber",
+      "emailPendingHint": "Die Adresse ändert sich erst, wenn der Inhaber sie bestätigt."
+    },
+    "email": {
+      "title": "E-Mail",
+      "enabled": "E-Mail ist an",
+      "disabled": "E-Mail ist aus",
+      "description": "Wie die E-Mails zur Passwort-Wiederherstellung rausgehen. Anbieter und Absender kommen aus der Serverkonfiguration.",
+      "disabledNote": "Aktiviere EMAIL_ENABLED auf dem Server, um Wiederherstellungslinks zu senden.",
+      "provider": "Anbieter",
+      "providerSmtp": "SMTP-Server",
+      "providerResend": "Resend",
+      "sender": "Absender",
+      "senderMissing": "Nicht gesetzt",
+      "templatesTitle": "Wiederherstellungsnachricht",
+      "templatesDescription": "Was die Person liest. Platzhalter: {app_name}, {link} und {minutes}; {link} muss allein in einer eigenen Zeile stehen, und nichts anderes darf ein Link sein.",
+      "subject": "Betreff",
+      "body": "Text",
+      "linkRequired": "Der Text muss {link} enthalten.",
+      "linkInSubject": "Der Betreff darf weder {link} noch eine Adresse enthalten.",
+      "linkOnce": "Der Text muss {link} genau einmal enthalten.",
+      "linkAlone": "Der Platzhalter {link} muss allein in seiner eigenen Zeile stehen.",
+      "otherLink": "Die Nachricht darf zu nichts anderem als {link} führen.",
+      "restoreDefault": "Standardtext wiederherstellen",
+      "save": "Vorlagen speichern",
+      "saved": "Vorlagen gespeichert",
+      "saveFailed": "Die Vorlagen konnten nicht gespeichert werden",
+      "languageEn": "Englisch",
+      "languagePt": "Portugiesisch"
     }
   },
   "dashboard": {
@@ -981,7 +1018,13 @@
     "fieldNotes": "Notizen",
     "previewNotAppliedToExisting": "wird nicht auf bestehende Transaktionen angewendet",
     "sortLabel": "Sortieren nach",
-    "selectCategory": "Kategorie auswählen..."
+    "selectCategory": "Kategorie auswählen...",
+    "scanForTransfers": "Umbuchungen suchen",
+    "scanningForTransfers": "Suche läuft...",
+    "confirmScanForTransfers": "Die gesamte Historie durchsuchen und Umbuchungen zwischen verschiedenen Konten zuordnen? Von Hand getrennte Umbuchungen können erneut zugeordnet werden. Bei einer großen Historie kann das einen Moment dauern.",
+    "transferScanCreated_one": "{{count}} Umbuchungspaar erstellt",
+    "transferScanCreated_other": "{{count}} Umbuchungspaare erstellt",
+    "transferScanNone": "Keine neuen Umbuchungspaare gefunden"
   },
   "settings": {
     "preferences": "Präferenzen",
@@ -1139,7 +1182,9 @@
     "surplus": "Überschuss",
     "intervalYearly": "J",
     "otherAssets": "Andere Vermögenswerte",
-    "runwayNegativeOn": "Der Saldo wird am {{date}} negativ"
+    "runwayNegativeOn": "Der Saldo wird am {{date}} negativ",
+    "range3y": "3J",
+    "range5y": "5J"
   },
   "common": {
     "name": "Name",
@@ -1183,7 +1228,8 @@
     "seeMatchingEmojis": "Passende Emojis anzeigen ({{count}})",
     "showLess": "Weniger anzeigen",
     "previous": "Vorherige",
-    "useEmoji": "Dieses Emoji verwenden"
+    "useEmoji": "Dieses Emoji verwenden",
+    "databaseBusy": "Die Instanz hat ihr Datenbankverbindungslimit erreicht. Versuchen Sie es gleich noch einmal."
   },
   "invoices": {
     "direction": {
@@ -1939,10 +1985,10 @@
     "globalChat": {
       "selectAgent": "Agent auswählen",
       "history": "Letzte Konversationen",
-      "title": "Chat",
+      "title": "Agent",
       "empty": "Wähle einen Agenten und starte ein Gespräch über deine Finanzdaten.",
       "noConversations": "Noch keine Konversationen.",
-      "openHint": "Chat öffnen",
+      "openHint": "Agent öffnen",
       "openSettings": "Agenteneinstellungen",
       "openAgents": "Gehe zu Agenten",
       "backToChat": "Zurück zum Chat"
@@ -2309,7 +2355,11 @@
     "groupOwnerOwes": "Der Gruppeninhaber schuldet {{name}}",
     "willLinkToUser": "Wird mit dem bestehenden Securo-Benutzer {{email}} verknüpft",
     "isSelf": "Das bin ich",
-    "searchTransaction": "Transaktionen nach Beschreibung suchen..."
+    "searchTransaction": "Transaktionen nach Beschreibung suchen...",
+    "linkableHint": "Nur der noch nicht zurückgezahlte Teil einer Gutschrift kann verknüpft werden.",
+    "errorExceedsAmount": "Die mit dieser Gutschrift verknüpften Abrechnungen würden ihren Betrag übersteigen.",
+    "errorOnlyReceiver": "Nur wer das Geld erhält, kann die eingehende Transaktion verknüpfen.",
+    "errorReceiverCurrency": "Wähle eine eigene eingehende Transaktion in der Währung der Abrechnung."
   },
   "recurring": {
     "frequency": "Häufigkeit",
@@ -2634,7 +2684,7 @@
     "bulkAddToGroupSubmit": "Zur Gruppe hinzufügen",
     "calendarProjected": "Geplant",
     "markPaid": "Als bezahlt markieren",
-    "saveMortgageAllocation": "Aufteilung der Hypothek speichern",
+    "saveMortgageAllocation": "Aufteilung des Darlehens speichern",
     "colAttachments": "Dateien",
     "linkTransferTo": "Nach",
     "resetColumns": "Auf Standard zurücksetzen",
@@ -2726,7 +2776,8 @@
     "installmentScopeFuture": "Diese und zukünftige",
     "flagClearDate": "Datum löschen",
     "reportingDatePlaceholder": "Datum wählen (optional)",
-    "calendar": "Kalender"
+    "calendar": "Kalender",
+    "calendarMonthOutOfRange": "Dieser Monat liegt zu weit von heute entfernt."
   },
   "documentAi": {
     "reading": "Dokument wird gelesen…",
@@ -3106,7 +3157,19 @@
     "passkeyWaiting": "Warten auf dein Gerät...",
     "register": "Konto erstellen",
     "passkeysCleanupDescription": "Die lokale Anmeldung ist deaktiviert. Sie können gespeicherte Passkeys entfernen, aber keine neuen hinzufügen.",
-    "passwordMismatch": "Die Passwörter stimmen nicht überein"
+    "passwordMismatch": "Die Passwörter stimmen nicht überein",
+    "forgotPasswordDescription": "Gib die E-Mail-Adresse deines Kontos ein und wir senden dir einen Link, um ein neues Passwort zu wählen.",
+    "sendResetLink": "Wiederherstellungslink senden",
+    "resetSentTitle": "Prüfe deine E-Mails",
+    "resetSentBody": "Falls ein Konto für {{email}} existiert, ist ein Wiederherstellungslink unterwegs. Er läuft bald ab.",
+    "resetUnavailable": "Die Passwortwiederherstellung per E-Mail ist auf dieser Instanz nicht aktiviert. Wende dich an die Administration.",
+    "resetRequestError": "Der Wiederherstellungslink konnte nicht gesendet werden. Versuche es erneut.",
+    "resetPasswordDescription": "Wähle ein neues Passwort für dein Konto.",
+    "resetPasswordRejected": "Das neue Passwort wurde nicht angenommen. Verwende mindestens 8 Zeichen und versuche es erneut.",
+    "resetTokenMissing": "Dieser Link ist unvollständig. Öffne den Link aus der Wiederherstellungs-E-Mail erneut oder fordere einen neuen an.",
+    "resetTokenInvalid": "Dieser Wiederherstellungslink ist ungültig oder abgelaufen. Fordere einen neuen an.",
+    "passwordTooLong": "Das Passwort darf höchstens 72 Zeichen lang sein",
+    "resetPassword": "Passwort zurücksetzen"
   },
   "update": {
     "autoCheckToggle": "Automatisch nach Updates suchen",
@@ -3829,7 +3892,79 @@
     "valueDeleted": "Wert gelöscht",
     "addBuys": "Käufe hinzufügen",
     "editTransaction": "Transaktion bearbeiten",
-    "noWallet": "Kein Portfolio"
+    "noWallet": "Kein Portfolio",
+    "colDates": "Haltedauer",
+    "colAvgBuyPrice": "Ø Kauf",
+    "colAvgSellPrice": "Ø Verkauf",
+    "colInvested": "Investiert",
+    "colProceeds": "Erlös",
+    "colResult": "Ergebnis",
+    "soldRealized": "Realisiert",
+    "soldTotalsTitle": "Realisiertes Ergebnis zum Durchschnittspreis, je Währung summiert ohne Umrechnung",
+    "txSyncedHint": "Von deiner Bank importiert. Die Synchronisierung hält diese Transaktion aktuell, daher kann sie hier nicht bearbeitet werden.",
+    "reorderWallet": "Ziehen, um {{name}} neu anzuordnen",
+    "moveWalletUp": "Nach oben verschieben",
+    "moveWalletDown": "Nach unten verschieben",
+    "tabPerformance": "Performance",
+    "performanceTitle": "Portfolio-Performance",
+    "performanceDescription": "Sehen Sie, wie sich Ihre Anlagen im Laufe der Zeit entwickelt haben.",
+    "performancePeriod": "Zeitraum",
+    "performanceCompare": "Vergleichen",
+    "performanceMethodology": "So werden Renditen berechnet",
+    "performanceRemoveBenchmark": "{{name}} entfernen",
+    "performancePercentagePoints": "{{value}} Pp.",
+    "performanceExcessLabel": "Portfolio im Vergleich zum Index",
+    "performanceSelectionCount": "{{count}} ausgewählt",
+    "performanceScope": "Portfolio-Umfang",
+    "performanceAllAssets": "Gesamtes Portfolio",
+    "performanceCustomAssets": "Wallets oder Anlagen",
+    "performanceSelectAssets": "Wallets und Anlagen auswählen",
+    "performanceBenchmarks": "Vergleichsindizes",
+    "performanceAddBenchmark": "Suchen Sie nach einer weiteren Benchmark.",
+    "performanceBenchmarkLimit": "Bis zu fünf Benchmarks können gleichzeitig verglichen werden.",
+    "performanceNoSelection": "Wählen Sie mindestens ein Wallet oder eine Anlage aus.",
+    "performanceExcessVs": "Überschuss",
+    "benchmarkSearchPlaceholder": "Index, ETF, Aktie oder Krypto nach Name oder Symbol suchen…",
+    "benchmarkSearchHint": "Vergleichen Sie Ihr Portfolio mit Indizes, ETFs, Fonds, Aktien oder Kryptowährungen wie dem S&P 500, dem Ibovespa oder Bitcoin.",
+    "benchmarkNoResults": "Keine passenden Benchmarks gefunden.",
+    "changeBenchmark": "Vergleichsindex ändern",
+    "portfolioReturn": "Brutto-Portfoliorendite",
+    "benchmarkReturn": "Indexrendite",
+    "excessReturn": "Überschussrendite",
+    "performanceNoData": "Für diesen Zeitraum ist nicht genügend Portfoliohistorie vorhanden.",
+    "performanceNoPortfolio": "Die aktive Sammlung enthält keine Investment-Wallets zum Vergleichen.",
+    "performanceLoadError": "Performance-Daten konnten nicht geladen werden.",
+    "performanceSourceError": "Fehler bei der Datenquelle. Versuchen Sie es erneut.",
+    "performanceSourceRateLimited": "Die Datenquelle begrenzt Anfragen. Versuchen Sie es später erneut.",
+    "performanceSourceNoData": "Die Datenquelle hat für diesen Zeitraum keinen Verlauf geliefert.",
+    "performanceSourceNoFxRate": "Für diesen Index ist noch kein Wechselkurs gespeichert, um ihn in die Währung deines Portfolios umzurechnen.",
+    "performanceRetryBenchmark": "{{name}} erneut laden",
+    "performanceViewSave": "Ansicht speichern",
+    "performanceViewNamePlaceholder": "Auswahl benennen (z. B. Altersvorsorge)",
+    "performanceViewUpdate": "„{{name}}“ aktualisieren",
+    "performanceViewDelete": "„{{name}}“ löschen",
+    "performanceViewSaved": "Ansicht „{{name}}“ gespeichert",
+    "performanceViewDeleted": "Ansicht „{{name}}“ gelöscht",
+    "performanceViewSaveError": "Ansicht konnte nicht gespeichert werden",
+    "performanceViewGone": "Die Ansicht „{{name}}“ existiert nicht mehr. Deine Auswahl bleibt erhalten, du kannst sie als neue Ansicht speichern.",
+    "performanceSelectedPeriod": "Ausgewählter Zeitraum",
+    "performanceClearSelection": "Auswahl aufheben",
+    "performanceDragHint": "Ziehen Sie über das Diagramm, um die Rendite eines beliebigen Zeitraums zu sehen.",
+    "performanceChartLabel": "Diagramm der Portfolio-Rendite",
+    "performanceKeyboardHint": "Wenn das Diagramm fokussiert ist, wechseln Sie mit den Pfeiltasten das Datum, markieren mit Eingabe oder Leertaste Anfang und dann Ende eines Zeitraums und heben die Auswahl mit Esc auf.",
+    "performanceRangeStartMarked": "Beginn des Zeitraums am {{date}} markiert. Gehen Sie zum Enddatum und drücken Sie Eingabe oder Leertaste.",
+    "performanceBenchmarkFrom": "ab {{date}}",
+    "performanceCashFlowHint": "Zeitgewichtete Bruttorendite: die Veränderung jeder Periode, bereinigt um Ein- und Auszahlungen, verkettet. Ein- und Auszahlungen zählen nie als Gewinn oder Verlust.",
+    "performanceDashboardHint": "Vergangene Werte können hier vom Dashboard abweichen. Sobald Transaktionen importiert sind, baut die Seite Vermögenswerte den Verlauf einer verbundenen Anlage daraus neu auf, und dieser Tab misst Bruttowerte vor Einkommensteuer. Das Dashboard behält die Salden, die deine Bank an jedem Tag gemeldet hat.",
+    "performanceBenchmarkCurrencyHint": "Indizes in einer anderen Währung werden zum Wechselkurs des jeweiligen Tages in die Währung deines Portfolios umgerechnet. Ihre Rendite enthält also die Währungsbewegung, genau wie bei deinen eigenen Auslandsanlagen.",
+    "performanceTradeImportHint": "Importiere die Kauf- und Rücknahmehistorie deiner verbundenen Anlagen, damit die Rendite jeder Transaktion genau folgt. Der Import beginnt mit der nächsten Synchronisierung und erzeugt zusätzliche Anfragen an deine Bankverbindungen.",
+    "performanceTradeImportAction": "Transaktionen importieren",
+    "performanceTradeImportEnabled": "Transaktionen werden bei der nächsten Synchronisierung importiert.",
+    "performanceTradeImportError": "Der Transaktionsimport konnte nicht aktiviert werden.",
+    "performanceTradeImportIssues": "Die Transaktionen dieser Anlagen konnten nicht importiert werden, daher wird ihre Rendite aus den von der Bank gemeldeten Werten geschätzt:",
+    "performanceTradeImportIncomplete": "Unvollständiger Verlauf",
+    "performanceTradeImportNoHistory": "Kein Verlauf von der Bank",
+    "performanceTradeImportRetry": "Erneut versuchen"
   },
   "accounts": {
     "reconnect": "Erneut verbinden",
@@ -4260,5 +4395,151 @@
     "payoff": "Ende laut Vertrag",
     "colPayment": "Rate",
     "ahead": "{{amount}} vor dem Vertrag"
+  },
+  "goalChart": {
+    "region": "Fortschritt für {{name}}",
+    "title": "Verlauf und Prognose",
+    "historyFailed": "Der Verlauf konnte nicht geladen werden. Die Prognose verwendet den aktuellen Betrag des Ziels.",
+    "retry": "Erneut versuchen",
+    "loading": "Verlauf wird geladen…",
+    "hidden": "Diagramm im Privatsphärenmodus ausgeblendet",
+    "chartLabel": "Verlauf und Prognose für {{name}} in {{currency}}",
+    "target": "Ziel",
+    "today": "Heute",
+    "deadline": "Zieldatum",
+    "actual": "Historischer Betrag",
+    "projected": "Prognose",
+    "current": "Aktueller Betrag",
+    "notes": {
+      "missing": "Für diesen Zeitraum wurden keine verwendbaren historischen Daten zurückgegeben.",
+      "currency": "Der Verlauf ist in der Währung dieses Ziels nicht verfügbar. Die Prognose verwendet den aktuellen Betrag des Ziels; es wird kein Wechselkurs angenommen."
+    }
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "unread": "Ungelesen",
+    "unreadLabel": "Benachrichtigungen, {{number}} ungelesen",
+    "markAllRead": "Alle als gelesen markieren",
+    "empty": "Nichts erfordert deine Aufmerksamkeit.",
+    "loadError": "Benachrichtigungen konnten nicht geladen werden.",
+    "connection": {
+      "title": "{{name}} wird nicht mehr synchronisiert",
+      "rateLimited": "Die Bank erreicht immer wieder ihr Tageslimit."
+    },
+    "recurring": {
+      "title": "{{name}} wurde nicht erstellt",
+      "detail": "Fällig am {{date}}. Prüfe Konto und Einstellungen."
+    },
+    "budget": {
+      "close": "{{name}}: {{percent}} % des Budgets verbraucht",
+      "reached": "{{name}}: Budget aufgebraucht",
+      "detail": "{{actual}} von {{budget}}"
+    },
+    "backup": {
+      "title": "Geplante Sicherung fehlgeschlagen",
+      "detail": "Der letzte Versuch war am {{date}}. Securo versucht es erneut."
+    },
+    "seeAll": "Alle Benachrichtigungen ansehen",
+    "markRead": "Als gelesen markieren",
+    "loadMore": "Mehr laden",
+    "filter": {
+      "all": "Alle",
+      "unread": "Ungelesen"
+    },
+    "emptyFilter": {
+      "all": "Noch keine Benachrichtigungen.",
+      "unread": "Nichts mehr zu lesen."
+    },
+    "flag": {
+      "title": "Überfällige Erinnerungen: {{number}}",
+      "detail": "Markierte Buchungen, deren Erinnerung vorbei ist."
+    },
+    "match": {
+      "title": "Zuordnungen zu prüfen: {{number}}",
+      "detail": "Securo hat mögliche Zuordnungen gefunden und braucht deine Antwort."
+    },
+    "invoice": {
+      "title": "{{name}}: Rechnung überfällig",
+      "detail": "{{amount}}, fällig am {{date}}."
+    },
+    "preferences": {
+      "title": "Einstellungen",
+      "hint": "Wähle, worüber du in diesem Arbeitsbereich informiert werden willst. Andere Mitglieder behalten ihre eigene Auswahl.",
+      "saveError": "Deine Auswahl konnte nicht gespeichert werden.",
+      "loadError": "Deine Einstellungen konnten nicht geladen werden."
+    },
+    "kind": {
+      "connection_error": {
+        "label": "Verbindungen",
+        "hint": "Eine Bank oder ein Plugin wird nicht mehr synchronisiert."
+      },
+      "budget_threshold": {
+        "label": "Budgets",
+        "hint": "Ein Budget hat 80 % oder 100 % erreicht."
+      },
+      "recurring_failed": {
+        "label": "Wiederkehrend",
+        "hint": "Eine wiederkehrende Buchung wurde nicht erstellt."
+      },
+      "flag_overdue": {
+        "label": "Erinnerungen",
+        "hint": "Das Erinnerungsdatum einer markierten Buchung ist vorbei."
+      },
+      "reconciliation_pending": {
+        "label": "Zuordnungen zu prüfen",
+        "hint": "Securo hat mögliche Zuordnungen gefunden und braucht deine Antwort."
+      },
+      "invoice_overdue": {
+        "label": "Rechnungen",
+        "hint": "Eine Rechnung an einen Kunden ist überfällig."
+      },
+      "group_expense": {
+        "label": "Geteilte Ausgaben",
+        "hint": "Jemand fügt eine mit dir geteilte Gruppenausgabe hinzu oder ändert sie."
+      },
+      "group_settlement": {
+        "label": "Gruppenzahlungen",
+        "hint": "Jemand erfasst in einer Gruppe eine Zahlung an dich oder von dir."
+      },
+      "backup_failed": {
+        "label": "Sicherungen",
+        "hint": "Eine geplante Sicherung ist fehlgeschlagen."
+      }
+    },
+    "group": {
+      "added": "{{actor}} hat {{name}} hinzugefügt",
+      "changed": "{{actor}} hat {{name}} geändert",
+      "batch": "{{actor}} hat geteilte Ausgaben hinzugefügt: {{number}}",
+      "share": "Dein Anteil in {{group}}: {{amount}}",
+      "paid": "{{actor}} hat eine Zahlung erfasst"
+    }
+  },
+  "accessLog": {
+    "title": "Zugriffsprotokoll",
+    "description": "Jede administrative Aktion an Ihrem Konto und an Mitgliedern von Arbeitsbereichen, die Ihnen gehören.",
+    "empty": "Keine administrativen Aktionen erfasst.",
+    "actionUpdate": "Konto geändert",
+    "actionDelete": "Konto gelöscht",
+    "actionOther": "Konto geändert",
+    "by": "Von {{email}}",
+    "target": "Konto {{email}}",
+    "ip": "IP {{ip}}",
+    "loadMore": "Mehr laden",
+    "loadError": "Das Zugriffsprotokoll konnte nicht geladen werden.",
+    "emailChange": "Adresse {{from}} → {{to}}",
+    "emailPending": "wartet auf die Bestätigung durch den Kontoinhaber",
+    "otherChanges": "Ebenfalls geändert: {{fields}}"
+  },
+  "emailChange": {
+    "title": "Änderung der E-Mail-Adresse",
+    "description": "Ein Administrator hat beantragt, die Adresse Ihres Kontos auf {{email}} zu ändern. Bis Sie bestätigen, behält Ihr Konto seine aktuelle Adresse.",
+    "accept": "Neue Adresse übernehmen",
+    "decline": "Aktuelle Adresse behalten",
+    "accepted": "Ihr Konto verwendet jetzt {{email}}",
+    "declined": "Ihr Konto behält seine aktuelle Adresse",
+    "unavailable": "Diese Adresse ist nicht mehr verfügbar",
+    "failed": "Ihre Entscheidung konnte nicht gespeichert werden",
+    "replaced": "Der Administrator hat eine neue Anfrage gesendet. Prüfe die neue Adresse, bevor du annimmst",
+    "withdrawn": "Die Anfrage wurde zurückgezogen. Dein Konto behält seine aktuelle Adresse"
   }
 }

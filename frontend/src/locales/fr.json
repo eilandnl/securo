@@ -250,10 +250,13 @@
       "dateFormatYmdDesc": "Ordre ISO, ex. 2026-06-04.",
       "numberFormatCommaDot": "1,000.00",
       "accountingCash": "Comptabilité de caisse",
-      "dateFormatMdyDesc": "Mois en premier, ex. 06/04/2026."
+      "dateFormatMdyDesc": "Mois en premier, ex. 06/04/2026.",
+      "managedTitle": "Cette instance est gérée par Securo",
+      "managedDesc": "Les paramètres de l'instance sur cette page sont définis par l'exploitant de l'instance. Ils s'appliquent à tous et ne peuvent pas être modifiés ici.",
+      "managedReadOnly": "Configuré par Securo"
     },
     "users": {
-      "confirmDeleteDesc": "Cela supprimera définitivement l'utilisateur {{email}} et toutes ses données. Cette action est irréversible.",
+      "confirmDeleteDesc": "Cela supprimera définitivement l'utilisateur {{email}} et les espaces de travail auxquels lui seul a accès. Ce qu'il a ajouté aux espaces de travail d'autres personnes est conservé. Cette action est irréversible.",
       "created": "Utilisateur créé",
       "resetPassword": "Réinitialiser le mot de passe",
       "inactive": "Inactif",
@@ -276,7 +279,41 @@
       "status": "Statut",
       "searchPlaceholder": "Rechercher des utilisateurs...",
       "deleted": "Utilisateur supprimé",
-      "empty": "Aucun utilisateur trouvé"
+      "empty": "Aucun utilisateur trouvé",
+      "soleOwner": "« {{workspace}} » a d'autres membres et aucun autre propriétaire. Nommez l'un d'eux propriétaire, ou retirez-les, avant de supprimer cet utilisateur.",
+      "reason": "Motif",
+      "reasonPlaceholder": "Pourquoi ce changement est-il fait ?",
+      "reasonHint": "Consigné dans le journal d'accès et visible par le compte concerné.",
+      "pending": "En attente",
+      "pendingEmail": "Demandée : {{email}}, en attente du titulaire",
+      "emailPendingHint": "L'adresse ne change qu'après confirmation par son titulaire."
+    },
+    "email": {
+      "title": "E-mail",
+      "enabled": "E-mail activé",
+      "disabled": "E-mail désactivé",
+      "description": "Comment partent les e-mails de récupération de mot de passe. Le fournisseur et l'expéditeur viennent de la configuration du serveur.",
+      "disabledNote": "Activez EMAIL_ENABLED sur le serveur pour envoyer des liens de récupération.",
+      "provider": "Fournisseur",
+      "providerSmtp": "Serveur SMTP",
+      "providerResend": "Resend",
+      "sender": "Expéditeur",
+      "senderMissing": "Non défini",
+      "templatesTitle": "Message de récupération",
+      "templatesDescription": "Ce que la personne lit. Variables : {app_name}, {link} et {minutes} ; {link} doit être seul sur sa propre ligne, et rien d'autre ne peut être un lien.",
+      "subject": "Objet",
+      "body": "Corps",
+      "linkRequired": "Le corps doit contenir {link}.",
+      "linkInSubject": "L'objet ne peut pas contenir {link} ni une adresse.",
+      "linkOnce": "Le corps doit contenir {link} exactement une fois.",
+      "linkAlone": "La variable {link} doit être seule sur sa propre ligne.",
+      "otherLink": "Le message ne peut mener nulle part ailleurs qu'à {link}.",
+      "restoreDefault": "Rétablir le texte par défaut",
+      "save": "Enregistrer les modèles",
+      "saved": "Modèles enregistrés",
+      "saveFailed": "Impossible d'enregistrer les modèles",
+      "languageEn": "Anglais",
+      "languagePt": "Portugais"
     }
   },
   "dashboard": {
@@ -984,7 +1021,13 @@
     "fieldNotes": "Notes",
     "previewNotAppliedToExisting": "non appliquée aux transactions existantes",
     "sortLabel": "Trier par",
-    "selectCategory": "Sélectionner une catégorie..."
+    "selectCategory": "Sélectionner une catégorie...",
+    "scanForTransfers": "Rechercher les virements",
+    "scanningForTransfers": "Recherche en cours...",
+    "confirmScanForTransfers": "Rechercher dans tout l'historique et apparier les virements entre comptes différents ? Les virements que vous avez dissociés à la main peuvent être appariés de nouveau. Cela peut prendre un moment sur un historique volumineux.",
+    "transferScanCreated_one": "{{count}} paire de virements créée",
+    "transferScanCreated_other": "{{count}} paires de virements créées",
+    "transferScanNone": "Aucune nouvelle paire de virements trouvée"
   },
   "settings": {
     "preferences": "Préférences",
@@ -1142,7 +1185,9 @@
     "surplus": "Excédent",
     "intervalYearly": "A",
     "otherAssets": "Autres actifs",
-    "runwayNegativeOn": "Le solde devient négatif le {{date}}"
+    "runwayNegativeOn": "Le solde devient négatif le {{date}}",
+    "range3y": "3A",
+    "range5y": "5A"
   },
   "common": {
     "name": "Nom",
@@ -1186,7 +1231,8 @@
     "seeMatchingEmojis": "Voir les emojis correspondants ({{count}})",
     "showLess": "Afficher moins",
     "previous": "Précédent",
-    "useEmoji": "Utiliser cet emoji"
+    "useEmoji": "Utiliser cet emoji",
+    "databaseBusy": "L'instance a atteint sa limite de connexions à la base de données. Réessayez dans un instant."
   },
   "invoices": {
     "direction": {
@@ -1942,10 +1988,10 @@
     "globalChat": {
       "selectAgent": "Sélectionner un agent",
       "history": "Conversations récentes",
-      "title": "Discussion",
+      "title": "Agent",
       "empty": "Choisissez un agent et commencez une conversation avec vos données financières.",
       "noConversations": "Aucune conversation pour l'instant.",
-      "openHint": "Ouvrir la discussion",
+      "openHint": "Ouvrir l'agent",
       "openSettings": "Paramètres de l'agent",
       "openAgents": "Aller aux agents",
       "backToChat": "Retour au chat"
@@ -2312,7 +2358,11 @@
     "groupOwnerOwes": "Le propriétaire du groupe doit à {{name}}",
     "willLinkToUser": "Sera lié à l'utilisateur Securo existant {{email}}",
     "isSelf": "C'est moi",
-    "searchTransaction": "Rechercher des transactions par description..."
+    "searchTransaction": "Rechercher des transactions par description...",
+    "linkableHint": "Seule la partie d'un crédit qui n'a pas encore été remboursée peut être liée.",
+    "errorExceedsAmount": "Les règlements liés à ce crédit dépasseraient son montant.",
+    "errorOnlyReceiver": "Seule la personne qui reçoit l'argent peut lier la transaction entrante.",
+    "errorReceiverCurrency": "Choisissez une de vos transactions entrantes dans la devise du règlement."
   },
   "recurring": {
     "frequency": "Fréquence",
@@ -2730,7 +2780,8 @@
     "installmentScopeFuture": "Celui-ci et les suivants",
     "flagClearDate": "Effacer la date",
     "reportingDatePlaceholder": "Date (facultative)",
-    "calendar": "Calendrier"
+    "calendar": "Calendrier",
+    "calendarMonthOutOfRange": "Ce mois est trop éloigné d'aujourd'hui."
   },
   "documentAi": {
     "reading": "Lecture du document…",
@@ -3110,7 +3161,19 @@
     "passkeyWaiting": "En attente de votre appareil...",
     "register": "Créer un compte",
     "passkeysCleanupDescription": "La connexion locale est désactivée. Vous pouvez supprimer les clés d’accès enregistrées, mais pas en ajouter.",
-    "passwordMismatch": "Les mots de passe ne correspondent pas"
+    "passwordMismatch": "Les mots de passe ne correspondent pas",
+    "forgotPasswordDescription": "Saisissez l'adresse e-mail de votre compte et nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+    "sendResetLink": "Envoyer le lien de récupération",
+    "resetSentTitle": "Vérifiez votre boîte de réception",
+    "resetSentBody": "Si un compte existe pour {{email}}, un lien de récupération est en route. Il expire bientôt.",
+    "resetUnavailable": "La récupération de mot de passe par e-mail n'est pas activée sur cette instance. Contactez l'administrateur.",
+    "resetRequestError": "Impossible d'envoyer le lien de récupération. Réessayez.",
+    "resetPasswordDescription": "Choisissez un nouveau mot de passe pour votre compte.",
+    "resetPasswordRejected": "Le nouveau mot de passe a été refusé. Utilisez au moins 8 caractères et réessayez.",
+    "resetTokenMissing": "Ce lien est incomplet. Rouvrez le lien de l'e-mail de récupération ou demandez-en un nouveau.",
+    "resetTokenInvalid": "Ce lien de récupération est invalide ou a expiré. Demandez-en un nouveau.",
+    "passwordTooLong": "Le mot de passe doit comporter au maximum 72 caractères",
+    "resetPassword": "Réinitialiser le mot de passe"
   },
   "update": {
     "autoCheckToggle": "Vérifier automatiquement les nouvelles mises à jour",
@@ -3842,7 +3905,79 @@
     "valueDeleted": "Valeur supprimée",
     "addBuys": "ajouter des achats",
     "editTransaction": "Modifier la transaction",
-    "noWallet": "Aucun portefeuille"
+    "noWallet": "Aucun portefeuille",
+    "colDates": "Période",
+    "colAvgBuyPrice": "Prix moy. achat",
+    "colAvgSellPrice": "Prix moy. vente",
+    "colInvested": "Investi",
+    "colProceeds": "Produit",
+    "colResult": "Résultat",
+    "soldRealized": "Réalisé",
+    "soldTotalsTitle": "Résultat réalisé au coût moyen, additionné par devise sans conversion",
+    "txSyncedHint": "Importée depuis votre banque. Sa synchronisation tient cette opération à jour, elle ne peut donc pas être modifiée ici.",
+    "reorderWallet": "Faites glisser pour réorganiser {{name}}",
+    "moveWalletUp": "Déplacer vers le haut",
+    "moveWalletDown": "Déplacer vers le bas",
+    "tabPerformance": "Performance",
+    "performanceTitle": "Performance du portefeuille",
+    "performanceDescription": "Consultez l’évolution de vos investissements au fil du temps.",
+    "performancePeriod": "Période",
+    "performanceCompare": "Comparer",
+    "performanceMethodology": "Comment les rendements sont calculés",
+    "performanceRemoveBenchmark": "Retirer {{name}}",
+    "performancePercentagePoints": "{{value}} pt",
+    "performanceExcessLabel": "Portefeuille par rapport à l’indice",
+    "performanceSelectionCount": "{{count}} sélectionnés",
+    "performanceScope": "Périmètre du portefeuille",
+    "performanceAllAssets": "Portefeuille entier",
+    "performanceCustomAssets": "Portefeuilles ou actifs",
+    "performanceSelectAssets": "Sélectionner des portefeuilles et actifs",
+    "performanceBenchmarks": "Indices de référence",
+    "performanceAddBenchmark": "Recherchez pour ajouter une autre référence.",
+    "performanceBenchmarkLimit": "Vous pouvez comparer jusqu’à cinq références à la fois.",
+    "performanceNoSelection": "Sélectionnez au moins un portefeuille ou actif pour calculer la performance.",
+    "performanceExcessVs": "Excédent",
+    "benchmarkSearchPlaceholder": "Rechercher un indice, un ETF, une action ou une crypto par nom ou symbole…",
+    "benchmarkSearchHint": "Comparez votre portefeuille à des indices, ETF, fonds, actions ou cryptos, comme le S&P 500, l’Ibovespa ou le Bitcoin.",
+    "benchmarkNoResults": "Aucune référence correspondante trouvée.",
+    "changeBenchmark": "Changer d’indice",
+    "portfolioReturn": "Rendement brut du portefeuille",
+    "benchmarkReturn": "Rendement de l’indice",
+    "excessReturn": "Surperformance",
+    "performanceNoData": "L’historique du portefeuille est insuffisant pour cette période.",
+    "performanceNoPortfolio": "La collection active ne contient aucun portefeuille d’investissement à comparer.",
+    "performanceLoadError": "Impossible de charger les données de performance.",
+    "performanceSourceError": "Erreur de la source de données. Réessayez.",
+    "performanceSourceRateLimited": "La source de données limite les requêtes. Réessayez plus tard.",
+    "performanceSourceNoData": "La source de données n’a renvoyé aucun historique pour cette période.",
+    "performanceSourceNoFxRate": "Aucun taux de change n'est encore enregistré pour convertir cet indice dans la devise de votre portefeuille.",
+    "performanceRetryBenchmark": "Réessayer {{name}}",
+    "performanceViewSave": "Enregistrer la vue",
+    "performanceViewNamePlaceholder": "Nommez cette sélection (ex. : Retraite)",
+    "performanceViewUpdate": "Mettre à jour « {{name}} »",
+    "performanceViewDelete": "Supprimer « {{name}} »",
+    "performanceViewSaved": "Vue « {{name}} » enregistrée",
+    "performanceViewDeleted": "Vue « {{name}} » supprimée",
+    "performanceViewSaveError": "Impossible d’enregistrer la vue",
+    "performanceViewGone": "La vue « {{name}} » n’existe plus. Votre sélection est conservée : vous pouvez l’enregistrer comme nouvelle vue.",
+    "performanceSelectedPeriod": "Période sélectionnée",
+    "performanceClearSelection": "Effacer la sélection",
+    "performanceDragHint": "Faites glisser sur le graphique pour voir le rendement d’une période.",
+    "performanceChartLabel": "Graphique de performance du portefeuille",
+    "performanceKeyboardHint": "Le graphique ayant le focus, utilisez les flèches pour changer de date, Entrée ou Espace pour marquer le début puis la fin d’une période, et Échap pour l’effacer.",
+    "performanceRangeStartMarked": "Début de période marqué au {{date}}. Allez à la date de fin et appuyez sur Entrée ou Espace.",
+    "performanceBenchmarkFrom": "depuis le {{date}}",
+    "performanceCashFlowHint": "Rendement brut pondéré dans le temps : la variation de chaque période, hors apports et retraits, capitalisée. Les apports et retraits ne comptent jamais comme un gain ou une perte.",
+    "performanceDashboardHint": "Les valeurs passées affichées ici peuvent différer du tableau de bord. Une fois les opérations importées, la page Actifs reconstitue à partir d'elles l'historique d'un placement connecté, et cet onglet mesure des valeurs brutes, avant impôt sur le revenu. Le tableau de bord conserve les soldes déclarés par votre banque à chaque date.",
+    "performanceBenchmarkCurrencyHint": "Les indices cotés dans une autre devise sont convertis dans la devise de votre portefeuille au taux de change de chaque jour : leur performance inclut donc l'évolution de la devise, comme pour vos propres placements à l'étranger.",
+    "performanceTradeImportHint": "Importez l'historique des achats et des rachats de vos placements connectés pour que la performance suive chaque opération exactement. L'import commence à la prochaine synchronisation et ajoute des requêtes à vos connexions bancaires.",
+    "performanceTradeImportAction": "Importer les opérations",
+    "performanceTradeImportEnabled": "Les opérations seront importées à la prochaine synchronisation.",
+    "performanceTradeImportError": "Impossible d'activer l'import des opérations.",
+    "performanceTradeImportIssues": "Les opérations de ces placements n'ont pas pu être importées, leur rendement est donc estimé d'après les valeurs communiquées par la banque :",
+    "performanceTradeImportIncomplete": "Historique incomplet",
+    "performanceTradeImportNoHistory": "Aucun historique fourni par la banque",
+    "performanceTradeImportRetry": "Réessayer"
   },
   "accounts": {
     "reconnect": "Reconnecter",
@@ -4274,5 +4409,151 @@
     "payoff": "Fin selon le contrat",
     "colPayment": "Échéance",
     "ahead": "{{amount}} d'avance sur le contrat"
+  },
+  "goalChart": {
+    "region": "Progression de {{name}}",
+    "title": "Historique et projection",
+    "historyFailed": "Impossible de charger l’historique. La projection utilise le montant actuel de l’objectif.",
+    "retry": "Réessayer",
+    "loading": "Chargement de l’historique…",
+    "hidden": "Graphique masqué en mode confidentialité",
+    "chartLabel": "Historique et projection de {{name}} en {{currency}}",
+    "target": "Objectif",
+    "today": "Aujourd’hui",
+    "deadline": "Échéance",
+    "actual": "Montant historique",
+    "projected": "Projection",
+    "current": "Montant actuel",
+    "notes": {
+      "missing": "Aucune donnée historique exploitable n’a été renvoyée pour cette période.",
+      "currency": "L’historique n’est pas disponible dans la devise de cet objectif. La projection utilise le montant actuel de l’objectif ; aucun taux de change n’est supposé."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "unread": "Non lue",
+    "unreadLabel": "Notifications, {{number}} non lues",
+    "markAllRead": "Tout marquer comme lu",
+    "empty": "Rien ne requiert votre attention.",
+    "loadError": "Impossible de charger les notifications.",
+    "connection": {
+      "title": "{{name}} a cessé de se synchroniser",
+      "rateLimited": "La banque continue d’atteindre sa limite quotidienne."
+    },
+    "recurring": {
+      "title": "{{name}} n’a pas été générée",
+      "detail": "Échéance le {{date}}. Vérifiez son compte et ses paramètres."
+    },
+    "budget": {
+      "close": "{{name}} : {{percent}} % du budget utilisé",
+      "reached": "{{name}} : budget épuisé",
+      "detail": "{{actual}} sur {{budget}}"
+    },
+    "backup": {
+      "title": "La sauvegarde planifiée a échoué",
+      "detail": "Dernière tentative le {{date}}. Securo va réessayer."
+    },
+    "seeAll": "Voir toutes les notifications",
+    "markRead": "Marquer comme lue",
+    "loadMore": "Charger plus",
+    "filter": {
+      "all": "Toutes",
+      "unread": "Non lues"
+    },
+    "emptyFilter": {
+      "all": "Aucune notification pour le moment.",
+      "unread": "Plus rien à lire."
+    },
+    "flag": {
+      "title": "Rappels dépassés : {{number}}",
+      "detail": "Transactions signalées dont le rappel est passé."
+    },
+    "match": {
+      "title": "Correspondances à vérifier : {{number}}",
+      "detail": "Securo a trouvé des correspondances possibles et attend votre réponse."
+    },
+    "invoice": {
+      "title": "{{name}} : facture en retard",
+      "detail": "{{amount}}, échéance le {{date}}."
+    },
+    "preferences": {
+      "title": "Préférences",
+      "hint": "Choisissez ce dont vous voulez être averti dans cet espace. Les autres membres gardent leurs choix.",
+      "saveError": "Impossible d’enregistrer votre choix.",
+      "loadError": "Impossible de charger vos préférences."
+    },
+    "kind": {
+      "connection_error": {
+        "label": "Connexions",
+        "hint": "Une banque ou un plugin a cessé de se synchroniser."
+      },
+      "budget_threshold": {
+        "label": "Budgets",
+        "hint": "Un budget a atteint 80 % ou 100 %."
+      },
+      "recurring_failed": {
+        "label": "Récurrentes",
+        "hint": "Une transaction récurrente n’a pas été générée."
+      },
+      "flag_overdue": {
+        "label": "Rappels",
+        "hint": "Une transaction signalée a dépassé la date de son rappel."
+      },
+      "reconciliation_pending": {
+        "label": "Correspondances à vérifier",
+        "hint": "Securo a trouvé des correspondances possibles et attend votre réponse."
+      },
+      "invoice_overdue": {
+        "label": "Factures",
+        "hint": "Une facture client est en retard."
+      },
+      "group_expense": {
+        "label": "Dépenses partagées",
+        "hint": "Quelqu’un ajoute ou modifie une dépense partagée avec vous dans un groupe."
+      },
+      "group_settlement": {
+        "label": "Paiements de groupe",
+        "hint": "Quelqu’un enregistre un paiement de votre part ou pour vous dans un groupe."
+      },
+      "backup_failed": {
+        "label": "Sauvegardes",
+        "hint": "Une sauvegarde planifiée a échoué."
+      }
+    },
+    "group": {
+      "added": "{{actor}} a ajouté {{name}}",
+      "changed": "{{actor}} a modifié {{name}}",
+      "batch": "{{actor}} a ajouté des dépenses partagées : {{number}}",
+      "share": "Votre part dans {{group}} : {{amount}}",
+      "paid": "{{actor}} a enregistré un paiement"
+    }
+  },
+  "accessLog": {
+    "title": "Journal d'accès",
+    "description": "Toutes les actions administratives sur votre compte et sur les membres des espaces de travail que vous possédez.",
+    "empty": "Aucune action administrative enregistrée.",
+    "actionUpdate": "Compte modifié",
+    "actionDelete": "Compte supprimé",
+    "actionOther": "Compte modifié",
+    "by": "Par {{email}}",
+    "target": "Compte {{email}}",
+    "ip": "IP {{ip}}",
+    "loadMore": "Charger plus",
+    "loadError": "Impossible de charger le journal d'accès.",
+    "emailChange": "Adresse {{from}} → {{to}}",
+    "emailPending": "en attente de la confirmation du titulaire du compte",
+    "otherChanges": "Également modifié : {{fields}}"
+  },
+  "emailChange": {
+    "title": "Changement d'adresse e-mail",
+    "description": "Un administrateur a demandé de remplacer l'adresse de votre compte par {{email}}. Tant que vous ne confirmez pas, votre compte conserve son adresse actuelle.",
+    "accept": "Accepter la nouvelle adresse",
+    "decline": "Conserver mon adresse actuelle",
+    "accepted": "Votre compte utilise désormais {{email}}",
+    "declined": "Votre compte conserve son adresse actuelle",
+    "unavailable": "Cette adresse n'est plus disponible",
+    "failed": "Impossible d'enregistrer votre décision",
+    "replaced": "L'administrateur a envoyé une nouvelle demande. Vérifiez la nouvelle adresse avant d'accepter",
+    "withdrawn": "La demande a été retirée. Votre compte conserve son adresse actuelle"
   }
 }

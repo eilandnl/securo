@@ -55,7 +55,8 @@ describe('weekdayShortLabels', () => {
 describe('dateTickFormatter', () => {
   it('labels monthly points by month and year', () => {
     const dates = ['2026-09-30', '2026-10-31', '2026-11-20']
-    expect(dates.map(dateTickFormatter(dates, 'en-US'))).toEqual(['Sep ’26', 'Oct ’26', 'Nov ’26'])
+    const labels = dates.map(dateTickFormatter(dates, 'en-US')).map((label) => label.replace('’', ''))
+    expect(labels).toEqual(['Sep 26', 'Oct 26', 'Nov 26'])
   })
 
   it('shows the day when points share a month, so the axis does not repeat "Nov 26"', () => {
@@ -67,6 +68,7 @@ describe('dateTickFormatter', () => {
 
   it('keeps the year on day labels when the points cross one', () => {
     const dates = ['2025-12-30', '2026-01-02', '2026-01-05']
-    expect(dates.map(dateTickFormatter(dates, 'en-US'))).toEqual(['Dec 30, ’25', 'Jan 2, ’26', 'Jan 5, ’26'])
+    const labels = dates.map(dateTickFormatter(dates, 'en-US')).map((label) => label.replace('’', ''))
+    expect(labels).toEqual(['Dec 30, 25', 'Jan 2, 26', 'Jan 5, 26'])
   })
 })

@@ -250,10 +250,13 @@
       "dateFormatYmdDesc": "ISO क्रम, जैसे 2026-06-04।",
       "numberFormatCommaDot": "1,000.00",
       "accountingCash": "नकद आधार",
-      "dateFormatMdyDesc": "महीना पहले, जैसे 06/04/2026।"
+      "dateFormatMdyDesc": "महीना पहले, जैसे 06/04/2026।",
+      "managedTitle": "यह इंस्टेंस Securo द्वारा प्रबंधित है",
+      "managedDesc": "इस पेज की इंस्टेंस सेटिंग्स इंस्टेंस चलाने वाला तय करता है। ये सभी पर लागू होती हैं और यहाँ बदली नहीं जा सकतीं।",
+      "managedReadOnly": "Securo द्वारा कॉन्फ़िगर किया गया"
     },
     "users": {
-      "confirmDeleteDesc": "इससे उपयोगकर्ता {{email}} और उनका सारा डेटा स्थायी रूप से हट जाएगा। यह कार्रवाई पूर्ववत नहीं की जा सकती।",
+      "confirmDeleteDesc": "इससे उपयोगकर्ता {{email}} और वे वर्कस्पेस स्थायी रूप से हट जाएँगे जिन तक केवल उनकी पहुँच है। दूसरों के वर्कस्पेस में उन्होंने जो जोड़ा है, वह बना रहेगा। यह कार्रवाई पूर्ववत नहीं की जा सकती।",
       "created": "उपयोगकर्ता बना",
       "resetPassword": "पासवर्ड रीसेट करें",
       "inactive": "निष्क्रिय",
@@ -276,7 +279,41 @@
       "status": "स्थिति",
       "searchPlaceholder": "उपयोगकर्ता खोजें...",
       "deleted": "उपयोगकर्ता हटाया गया",
-      "empty": "कोई उपयोगकर्ता नहीं मिला"
+      "empty": "कोई उपयोगकर्ता नहीं मिला",
+      "soleOwner": "\"{{workspace}}\" में अन्य सदस्य हैं और कोई दूसरा स्वामी नहीं है। इस उपयोगकर्ता को हटाने से पहले उनमें से किसी एक को स्वामी बनाएँ या उन्हें हटाएँ।",
+      "reason": "कारण",
+      "reasonPlaceholder": "यह बदलाव क्यों किया जा रहा है?",
+      "reasonHint": "यह एक्सेस लॉग में दर्ज होता है और प्रभावित खाते को दिखता है।",
+      "pending": "प्रतीक्षारत",
+      "pendingEmail": "{{email}} का अनुरोध, स्वामी की प्रतीक्षा",
+      "emailPendingHint": "पता तभी बदलता है जब उसका स्वामी पुष्टि करता है।"
+    },
+    "email": {
+      "title": "ईमेल",
+      "enabled": "ईमेल चालू है",
+      "disabled": "ईमेल बंद है",
+      "description": "पासवर्ड रीसेट ईमेल कैसे भेजे जाते हैं। प्रदाता और प्रेषक सर्वर कॉन्फ़िगरेशन से आते हैं।",
+      "disabledNote": "रीसेट लिंक भेजने के लिए सर्वर पर EMAIL_ENABLED चालू करें।",
+      "provider": "प्रदाता",
+      "providerSmtp": "SMTP सर्वर",
+      "providerResend": "Resend",
+      "sender": "प्रेषक",
+      "senderMissing": "सेट नहीं है",
+      "templatesTitle": "रीसेट संदेश",
+      "templatesDescription": "जो व्यक्ति पढ़ता है। वेरिएबल: {app_name}, {link} और {minutes}; {link} अपनी अलग पंक्ति में अकेला होना चाहिए, और कुछ और लिंक नहीं हो सकता।",
+      "subject": "विषय",
+      "body": "मुख्य भाग",
+      "linkRequired": "मुख्य भाग में {link} होना चाहिए।",
+      "linkInSubject": "विषय में {link} या कोई पता नहीं हो सकता।",
+      "linkOnce": "मुख्य भाग में {link} ठीक एक बार होना चाहिए।",
+      "linkAlone": "{link} वेरिएबल अपनी अलग पंक्ति में अकेला होना चाहिए।",
+      "otherLink": "संदेश {link} के अलावा कहीं और नहीं ले जा सकता।",
+      "restoreDefault": "डिफ़ॉल्ट टेक्स्ट बहाल करें",
+      "save": "टेम्पलेट सहेजें",
+      "saved": "टेम्पलेट सहेजे गए",
+      "saveFailed": "टेम्पलेट सहेजे नहीं जा सके",
+      "languageEn": "अंग्रेज़ी",
+      "languagePt": "पुर्तगाली"
     }
   },
   "dashboard": {
@@ -981,7 +1018,13 @@
     "fieldNotes": "नोट्स",
     "previewNotAppliedToExisting": "मौजूदा लेन-देन पर लागू नहीं",
     "sortLabel": "इससे लगाएँ",
-    "selectCategory": "श्रेणी चुनें..."
+    "selectCategory": "श्रेणी चुनें...",
+    "scanForTransfers": "ट्रांसफ़र खोजें",
+    "scanningForTransfers": "खोजा जा रहा है...",
+    "confirmScanForTransfers": "पूरे इतिहास में खोजकर अलग-अलग खातों के बीच के ट्रांसफ़र जोड़ें? जिन ट्रांसफ़र को आपने हाथ से अलग किया था, वे फिर से जोड़े जा सकते हैं। बड़े इतिहास में इसमें कुछ समय लग सकता है।",
+    "transferScanCreated_one": "{{count}} ट्रांसफ़र जोड़ी बनाई गई",
+    "transferScanCreated_other": "{{count}} ट्रांसफ़र जोड़ियाँ बनाई गईं",
+    "transferScanNone": "कोई नई ट्रांसफ़र जोड़ी नहीं मिली"
   },
   "settings": {
     "preferences": "प्राथमिकताएँ",
@@ -1139,7 +1182,9 @@
     "surplus": "अधिशेष",
     "intervalYearly": "वा",
     "otherAssets": "अन्य संपत्तियाँ",
-    "runwayNegativeOn": "{{date}} को शेष राशि ऋणात्मक हो जाती है"
+    "runwayNegativeOn": "{{date}} को शेष राशि ऋणात्मक हो जाती है",
+    "range3y": "3Y",
+    "range5y": "5Y"
   },
   "common": {
     "name": "नाम",
@@ -1183,7 +1228,8 @@
     "seeMatchingEmojis": "मिलते-जुलते इमोजी देखें ({{count}})",
     "showLess": "कम दिखाएँ",
     "previous": "पिछला",
-    "useEmoji": "यह इमोजी चुनें"
+    "useEmoji": "यह इमोजी चुनें",
+    "databaseBusy": "इंस्टेंस अपनी डेटाबेस कनेक्शन सीमा पर पहुंच गया है। थोड़ी देर में फिर कोशिश करें।"
   },
   "invoices": {
     "direction": {
@@ -1939,10 +1985,10 @@
     "globalChat": {
       "selectAgent": "एजेंट चुनें",
       "history": "हाल की बातचीतें",
-      "title": "चैट",
+      "title": "एजेंट",
       "empty": "एक एजेंट चुनें और अपने वित्तीय डेटा के साथ बातचीत शुरू करें।",
       "noConversations": "अभी कोई बातचीत नहीं।",
-      "openHint": "चैट खोलें",
+      "openHint": "एजेंट खोलें",
       "openSettings": "एजेंट सेटिंग्स",
       "openAgents": "एजेंट पर जाएँ",
       "backToChat": "चैट पर वापस जाएँ"
@@ -2309,7 +2355,11 @@
     "groupOwnerOwes": "{{name}} का समूह के स्वामी पर बकाया है",
     "willLinkToUser": "मौजूदा Securo उपयोगकर्ता {{email}} से जोड़ा जाएगा",
     "isSelf": "यह मैं हूँ",
-    "searchTransaction": "विवरण से लेन-देन खोजें..."
+    "searchTransaction": "विवरण से लेन-देन खोजें...",
+    "linkableHint": "किसी क्रेडिट का केवल वही हिस्सा लिंक किया जा सकता है जो अभी तक नहीं लौटाया गया है।",
+    "errorExceedsAmount": "इस क्रेडिट से जुड़े भुगतान इसकी राशि से अधिक हो जाएँगे।",
+    "errorOnlyReceiver": "आने वाली लेन-देन को केवल वही लिंक कर सकता है जिसे पैसे मिल रहे हैं।",
+    "errorReceiverCurrency": "भुगतान की मुद्रा में अपनी ही आने वाली लेन-देन चुनें।"
   },
   "recurring": {
     "frequency": "आवृत्ति",
@@ -2634,7 +2684,7 @@
     "bulkAddToGroupSubmit": "समूह में जोड़ें",
     "calendarProjected": "अनुमानित",
     "markPaid": "भुगतान हुआ के रूप में चिह्नित करें",
-    "saveMortgageAllocation": "बंधक विवरण सहेजें",
+    "saveMortgageAllocation": "ऋण विवरण सहेजें",
     "colAttachments": "फ़ाइलें",
     "linkTransferTo": "को",
     "resetColumns": "डिफ़ॉल्ट पर रीसेट करें",
@@ -2726,7 +2776,8 @@
     "installmentScopeFuture": "यह और आगे की",
     "flagClearDate": "तारीख हटाएँ",
     "reportingDatePlaceholder": "तारीख चुनें (वैकल्पिक)",
-    "calendar": "कैलेंडर"
+    "calendar": "कैलेंडर",
+    "calendarMonthOutOfRange": "यह महीना आज से बहुत दूर है।"
   },
   "documentAi": {
     "reading": "दस्तावेज़ पढ़ा जा रहा है…",
@@ -3106,7 +3157,19 @@
     "passkeyWaiting": "आपके डिवाइस की प्रतीक्षा में...",
     "register": "खाता बनाएँ",
     "passkeysCleanupDescription": "स्थानीय साइन-इन बंद है। आप सहेजी गई पासकी हटा सकते हैं, लेकिन नई पासकी नहीं जोड़ सकते।",
-    "passwordMismatch": "पासवर्ड मेल नहीं खाते"
+    "passwordMismatch": "पासवर्ड मेल नहीं खाते",
+    "forgotPasswordDescription": "अपने खाते का ईमेल डालें और हम नया पासवर्ड चुनने के लिए एक लिंक भेजेंगे।",
+    "sendResetLink": "रिकवरी लिंक भेजें",
+    "resetSentTitle": "अपना ईमेल देखें",
+    "resetSentBody": "अगर {{email}} के लिए कोई खाता है, तो रिकवरी लिंक रास्ते में है। यह जल्द समाप्त हो जाएगा।",
+    "resetUnavailable": "इस इंस्टेंस पर ईमेल से पासवर्ड रिकवरी चालू नहीं है। व्यवस्थापक से पूछें।",
+    "resetRequestError": "रिकवरी लिंक नहीं भेजा जा सका। फिर से कोशिश करें।",
+    "resetPasswordDescription": "अपने खाते के लिए नया पासवर्ड चुनें।",
+    "resetPasswordRejected": "नया पासवर्ड स्वीकार नहीं हुआ। कम से कम 8 अक्षर इस्तेमाल करें और फिर से कोशिश करें।",
+    "resetTokenMissing": "यह लिंक अधूरा है। रिकवरी ईमेल वाला लिंक फिर से खोलें या नया माँगें।",
+    "resetTokenInvalid": "यह रिकवरी लिंक अमान्य है या इसकी अवधि खत्म हो गई है। नया माँगें।",
+    "passwordTooLong": "पासवर्ड अधिकतम 72 अक्षरों का होना चाहिए",
+    "resetPassword": "पासवर्ड रीसेट करें"
   },
   "update": {
     "autoCheckToggle": "नए अपडेट के लिए अपने आप जाँचें",
@@ -3829,7 +3892,79 @@
     "valueDeleted": "मूल्य हटाया गया",
     "addBuys": "खरीद जोड़ें",
     "editTransaction": "लेन-देन संपादित करें",
-    "noWallet": "कोई वॉलेट नहीं"
+    "noWallet": "कोई वॉलेट नहीं",
+    "colDates": "अवधि",
+    "colAvgBuyPrice": "औसत खरीद",
+    "colAvgSellPrice": "औसत बिक्री",
+    "colInvested": "निवेशित",
+    "colProceeds": "प्राप्ति",
+    "colResult": "परिणाम",
+    "soldRealized": "साकार",
+    "soldTotalsTitle": "औसत लागत पर साकार परिणाम, मुद्रा के अनुसार जोड़ा गया, बिना रूपांतरण के",
+    "txSyncedHint": "आपके बैंक से आयात किया गया। सिंक इस ट्रेड को अपडेट रखता है, इसलिए इसे यहाँ संपादित नहीं किया जा सकता।",
+    "reorderWallet": "क्रम बदलने के लिए खींचें: {{name}}",
+    "moveWalletUp": "ऊपर ले जाएँ",
+    "moveWalletDown": "नीचे ले जाएँ",
+    "tabPerformance": "प्रदर्शन",
+    "performanceTitle": "पोर्टफ़ोलियो प्रदर्शन",
+    "performanceDescription": "देखें कि समय के साथ आपके निवेश का प्रदर्शन कैसा रहा।",
+    "performancePeriod": "समय अवधि",
+    "performanceCompare": "तुलना करें",
+    "performanceMethodology": "रिटर्न की गणना कैसे होती है",
+    "performanceRemoveBenchmark": "{{name}} हटाएँ",
+    "performancePercentagePoints": "{{value}} प्रतिशत अंक",
+    "performanceExcessLabel": "पोर्टफ़ोलियो बनाम बेंचमार्क",
+    "performanceSelectionCount": "{{count}} चुने गए",
+    "performanceScope": "पोर्टफ़ोलियो का दायरा",
+    "performanceAllAssets": "पूरा पोर्टफ़ोलियो",
+    "performanceCustomAssets": "वॉलेट या संपत्तियाँ",
+    "performanceSelectAssets": "वॉलेट और संपत्तियाँ चुनें",
+    "performanceBenchmarks": "बेंचमार्क",
+    "performanceAddBenchmark": "एक और बेंचमार्क जोड़ने के लिए खोजें।",
+    "performanceBenchmarkLimit": "एक समय में पाँच तक बेंचमार्क की तुलना की जा सकती है।",
+    "performanceNoSelection": "प्रदर्शन की गणना के लिए कम से कम एक वॉलेट या संपत्ति चुनें।",
+    "performanceExcessVs": "अतिरिक्त",
+    "benchmarkSearchPlaceholder": "नाम या प्रतीक से सूचकांक, ETF, शेयर या क्रिप्टो खोजें…",
+    "benchmarkSearchHint": "अपने पोर्टफ़ोलियो की तुलना S&P 500, Ibovespa या Bitcoin जैसे सूचकांकों, ETF, फ़ंड, शेयरों या क्रिप्टो से करें।",
+    "benchmarkNoResults": "कोई मिलता-जुलता बेंचमार्क नहीं मिला।",
+    "changeBenchmark": "बेंचमार्क बदलें",
+    "portfolioReturn": "सकल पोर्टफ़ोलियो रिटर्न",
+    "benchmarkReturn": "बेंचमार्क रिटर्न",
+    "excessReturn": "अतिरिक्त रिटर्न",
+    "performanceNoData": "इस अवधि के लिए पोर्टफ़ोलियो का पर्याप्त इतिहास नहीं है।",
+    "performanceNoPortfolio": "सक्रिय संग्रह में तुलना के लिए कोई निवेश वॉलेट नहीं है।",
+    "performanceLoadError": "प्रदर्शन डेटा लोड नहीं हो सका।",
+    "performanceSourceError": "डेटा स्रोत में त्रुटि। फिर से प्रयास करें।",
+    "performanceSourceRateLimited": "डेटा स्रोत अनुरोधों को सीमित कर रहा है। बाद में फिर से प्रयास करें।",
+    "performanceSourceNoData": "डेटा स्रोत ने इस अवधि के लिए कोई इतिहास नहीं लौटाया।",
+    "performanceSourceNoFxRate": "इस इंडेक्स को आपके पोर्टफोलियो की मुद्रा में बदलने के लिए अभी कोई विनिमय दर सहेजी नहीं गई है।",
+    "performanceRetryBenchmark": "{{name}} के लिए फिर से प्रयास करें",
+    "performanceViewSave": "व्यू सेव करें",
+    "performanceViewNamePlaceholder": "इस चयन को नाम दें (जैसे सेवानिवृत्ति)",
+    "performanceViewUpdate": "“{{name}}” अपडेट करें",
+    "performanceViewDelete": "“{{name}}” हटाएँ",
+    "performanceViewSaved": "व्यू “{{name}}” सेव हो गया",
+    "performanceViewDeleted": "व्यू “{{name}}” हटा दिया गया",
+    "performanceViewSaveError": "व्यू सेव नहीं हो सका",
+    "performanceViewGone": "व्यू “{{name}}” अब मौजूद नहीं है। आपका चयन बना रहेगा, ताकि आप इसे नए व्यू के रूप में सेव कर सकें।",
+    "performanceSelectedPeriod": "चयनित अवधि",
+    "performanceClearSelection": "चयन हटाएँ",
+    "performanceDragHint": "किसी भी अवधि का रिटर्न देखने के लिए चार्ट पर ड्रैग करें।",
+    "performanceChartLabel": "पोर्टफोलियो प्रदर्शन चार्ट",
+    "performanceKeyboardHint": "चार्ट पर फ़ोकस होने पर, तारीख बदलने के लिए तीर कुंजियों का, अवधि की शुरुआत और फिर अंत चिह्नित करने के लिए Enter या Space का, और साफ़ करने के लिए Esc का उपयोग करें।",
+    "performanceRangeStartMarked": "अवधि की शुरुआत {{date}} पर चिह्नित। अंतिम तारीख पर जाएँ और Enter या Space दबाएँ।",
+    "performanceBenchmarkFrom": "{{date}} से",
+    "performanceCashFlowHint": "समय-भारित सकल रिटर्न: हर अवधि का बदलाव, योगदान और निकासी को घटाकर, चक्रवृद्धि रूप में। योगदान और निकासी को कभी लाभ या हानि नहीं गिना जाता।",
+    "performanceDashboardHint": "यहाँ पिछले मूल्य डैशबोर्ड से अलग हो सकते हैं। ट्रेड आयात होने के बाद, संपत्तियाँ पेज उनसे कनेक्ट किए गए निवेश का इतिहास फिर से बनाता है, और यह टैब आयकर से पहले के सकल मूल्य मापता है। डैशबोर्ड हर तारीख पर आपके बैंक द्वारा बताए गए बैलेंस रखता है।",
+    "performanceBenchmarkCurrencyHint": "दूसरी मुद्रा में कोट किए गए इंडेक्स हर दिन की विनिमय दर पर आपके पोर्टफोलियो की मुद्रा में बदले जाते हैं, इसलिए उनके रिटर्न में मुद्रा का उतार-चढ़ाव भी शामिल होता है, जैसे आपके अपने विदेशी निवेशों में।",
+    "performanceTradeImportHint": "अपने कनेक्ट किए गए निवेशों की खरीद और रिडेम्पशन का इतिहास आयात करें, ताकि रिटर्न हर ट्रेड को सटीक रूप से दर्शाए। यह अगले सिंक से शुरू होता है और आपके बैंक कनेक्शनों पर अतिरिक्त अनुरोध भेजता है।",
+    "performanceTradeImportAction": "ट्रेड आयात करें",
+    "performanceTradeImportEnabled": "ट्रेड अगले सिंक में आयात किए जाएंगे।",
+    "performanceTradeImportError": "ट्रेड आयात चालू नहीं किया जा सका।",
+    "performanceTradeImportIssues": "इन निवेशों के लेन-देन आयात नहीं हो सके, इसलिए इनका रिटर्न बैंक द्वारा बताए गए मूल्यों से अनुमानित है:",
+    "performanceTradeImportIncomplete": "अधूरा इतिहास",
+    "performanceTradeImportNoHistory": "बैंक से कोई इतिहास नहीं",
+    "performanceTradeImportRetry": "फिर से कोशिश करें"
   },
   "accounts": {
     "reconnect": "फिर से कनेक्ट करें",
@@ -4259,5 +4394,151 @@
     "payoff": "अनुबंध के अनुसार चुकौती",
     "colPayment": "किस्त",
     "ahead": "अनुबंध से {{amount}} आगे"
+  },
+  "goalChart": {
+    "region": "{{name}} की प्रगति",
+    "title": "इतिहास और अनुमान",
+    "historyFailed": "इतिहास लोड नहीं हो सका। अनुमान में लक्ष्य की वर्तमान राशि का उपयोग किया गया है।",
+    "retry": "फिर से कोशिश करें",
+    "loading": "इतिहास लोड हो रहा है…",
+    "hidden": "गोपनीयता मोड में चार्ट छिपा हुआ है",
+    "chartLabel": "{{currency}} में {{name}} का इतिहास और अनुमान",
+    "target": "लक्ष्य",
+    "today": "आज",
+    "deadline": "अंतिम तिथि",
+    "actual": "पिछली राशि",
+    "projected": "अनुमान",
+    "current": "वर्तमान राशि",
+    "notes": {
+      "missing": "इस अवधि के लिए कोई उपयोगी ऐतिहासिक डेटा नहीं मिला।",
+      "currency": "इस लक्ष्य की मुद्रा में इतिहास उपलब्ध नहीं है। अनुमान में लक्ष्य की वर्तमान राशि का उपयोग किया गया है; कोई विनिमय दर नहीं मानी गई है।"
+    }
+  },
+  "notifications": {
+    "title": "सूचनाएँ",
+    "unread": "अपठित",
+    "unreadLabel": "सूचनाएँ, {{number}} अपठित",
+    "markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+    "empty": "किसी चीज़ पर ध्यान देने की ज़रूरत नहीं है।",
+    "loadError": "सूचनाएँ लोड नहीं हो सकीं।",
+    "connection": {
+      "title": "{{name}} का सिंक रुक गया",
+      "rateLimited": "बैंक बार-बार अपनी दैनिक सीमा तक पहुँच रहा है।"
+    },
+    "recurring": {
+      "title": "{{name}} नहीं बनाया गया",
+      "detail": "देय तिथि {{date}} थी। इसका खाता और सेटिंग्स जाँचें।"
+    },
+    "budget": {
+      "close": "{{name}}: बजट का {{percent}}% उपयोग हुआ",
+      "reached": "{{name}}: बजट समाप्त",
+      "detail": "{{budget}} में से {{actual}}"
+    },
+    "backup": {
+      "title": "निर्धारित बैकअप विफल रहा",
+      "detail": "पिछला प्रयास {{date}} को था। Securo फिर से प्रयास करेगा।"
+    },
+    "seeAll": "सभी सूचनाएँ देखें",
+    "markRead": "पढ़ा हुआ चिह्नित करें",
+    "loadMore": "और लोड करें",
+    "filter": {
+      "all": "सभी",
+      "unread": "अपठित"
+    },
+    "emptyFilter": {
+      "all": "अभी कोई सूचना नहीं है।",
+      "unread": "पढ़ने के लिए कुछ नहीं बचा।"
+    },
+    "flag": {
+      "title": "बीते हुए रिमाइंडर: {{number}}",
+      "detail": "चिह्नित लेनदेन जिनकी रिमाइंडर तिथि बीत चुकी है।"
+    },
+    "match": {
+      "title": "जाँचने के लिए मिलान: {{number}}",
+      "detail": "Securo को संभावित मिलान मिले हैं और आपका उत्तर चाहिए।"
+    },
+    "invoice": {
+      "title": "{{name}}: इनवॉइस की तिथि बीत गई",
+      "detail": "{{amount}}, देय तिथि {{date}} थी।"
+    },
+    "preferences": {
+      "title": "प्राथमिकताएँ",
+      "hint": "चुनें कि इस कार्यक्षेत्र में आपको किसकी सूचना चाहिए। अन्य सदस्यों की पसंद उनकी अपनी रहती है।",
+      "saveError": "आपकी पसंद सहेजी नहीं जा सकी।",
+      "loadError": "आपकी प्राथमिकताएँ लोड नहीं हो सकीं।"
+    },
+    "kind": {
+      "connection_error": {
+        "label": "कनेक्शन",
+        "hint": "किसी बैंक या प्लगइन का सिंक रुक गया।"
+      },
+      "budget_threshold": {
+        "label": "बजट",
+        "hint": "कोई बजट 80% या 100% तक पहुँचा।"
+      },
+      "recurring_failed": {
+        "label": "आवर्ती",
+        "hint": "कोई आवर्ती लेनदेन नहीं बनाया गया।"
+      },
+      "flag_overdue": {
+        "label": "रिमाइंडर",
+        "hint": "किसी चिह्नित लेनदेन की रिमाइंडर तिथि बीत गई।"
+      },
+      "reconciliation_pending": {
+        "label": "जाँचने के लिए मिलान",
+        "hint": "Securo को संभावित मिलान मिले हैं और आपका उत्तर चाहिए।"
+      },
+      "invoice_overdue": {
+        "label": "इनवॉइस",
+        "hint": "किसी ग्राहक के इनवॉइस की तिथि बीत गई।"
+      },
+      "group_expense": {
+        "label": "साझा खर्च",
+        "hint": "कोई समूह में आपके साथ साझा खर्च जोड़ता या बदलता है।"
+      },
+      "group_settlement": {
+        "label": "समूह भुगतान",
+        "hint": "कोई समूह में आपको या आपकी ओर से भुगतान दर्ज करता है।"
+      },
+      "backup_failed": {
+        "label": "बैकअप",
+        "hint": "कोई निर्धारित बैकअप विफल रहा।"
+      }
+    },
+    "group": {
+      "added": "{{actor}} ने {{name}} जोड़ा",
+      "changed": "{{actor}} ने {{name}} बदला",
+      "batch": "{{actor}} ने साझा खर्च जोड़े: {{number}}",
+      "share": "{{group}} में आपका हिस्सा: {{amount}}",
+      "paid": "{{actor}} ने भुगतान दर्ज किया"
+    }
+  },
+  "accessLog": {
+    "title": "एक्सेस लॉग",
+    "description": "आपके खाते और आपके स्वामित्व वाले वर्कस्पेस के सदस्यों पर हर प्रशासनिक कार्रवाई।",
+    "empty": "कोई प्रशासनिक कार्रवाई दर्ज नहीं है।",
+    "actionUpdate": "खाता बदला गया",
+    "actionDelete": "खाता हटाया गया",
+    "actionOther": "खाता बदला गया",
+    "by": "द्वारा {{email}}",
+    "target": "खाता {{email}}",
+    "ip": "IP {{ip}}",
+    "loadMore": "और लोड करें",
+    "loadError": "एक्सेस लॉग लोड नहीं हो सका।",
+    "emailChange": "पता {{from}} → {{to}}",
+    "emailPending": "खाता स्वामी की पुष्टि की प्रतीक्षा में",
+    "otherChanges": "यह भी बदला: {{fields}}"
+  },
+  "emailChange": {
+    "title": "ईमेल पता बदलें",
+    "description": "किसी व्यवस्थापक ने आपके खाते का पता {{email}} करने का अनुरोध किया है। जब तक आप पुष्टि नहीं करते, खाता अपना वर्तमान पता बनाए रखता है।",
+    "accept": "नया पता स्वीकार करें",
+    "decline": "मेरा वर्तमान पता रखें",
+    "accepted": "आपका खाता अब {{email}} का उपयोग करता है",
+    "declined": "आपका खाता अपना वर्तमान पता बनाए रखता है",
+    "unavailable": "वह पता अब उपलब्ध नहीं है",
+    "failed": "आपका निर्णय दर्ज नहीं हो सका",
+    "replaced": "व्यवस्थापक ने नया अनुरोध भेजा है। स्वीकार करने से पहले नया पता जाँचें",
+    "withdrawn": "अनुरोध वापस ले लिया गया। आपका खाता वर्तमान पता बनाए रखता है"
   }
 }
