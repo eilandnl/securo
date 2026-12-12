@@ -200,12 +200,11 @@ async def test_edit_and_delete_recompute_linked_contribution(
     assert updated_rate_history > edited_history
 
     assert await delete_transaction(session, tx.id, test_workspace.id)
-    post_delete = (
-        await session.execute(
-            select(AssetValue.amount)
-            .where(AssetValue.asset_id == asset.id, AssetValue.source == "contribution")
-            .order_by(AssetValue.date.desc())
-            .limit(1)
+    post_delete = await session.scalar(
+        select(AssetValue.amount).where(
+            AssetValue.asset_id == asset.id,
+            AssetValue.date == tx.date,
+            AssetValue.source == "contribution",
         )
-    ).scalar_one()
-    assert post_delete < edited_history
+    )
+    assert post_delete is None
