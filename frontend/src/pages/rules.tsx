@@ -29,7 +29,7 @@ import { cn } from '@/lib/utils'
 import { localized } from '@/lib/localized-text'
 import { PageHeader } from '@/components/page-header'
 import { PageRefreshButton } from '@/components/page-refresh-button'
-import { useWorkspace } from '@/contexts/workspace-context'
+import { useHasModule, useWorkspace } from '@/contexts/workspace-context'
 import { RuleDialog } from '@/components/rule-dialog'
 import { CategoryFallbackRow } from '@/components/category-fallback-row'
 import { CategorySuggestionsQueue } from '@/components/category-suggestions-queue'
@@ -78,7 +78,7 @@ function actionSummary(actions: RuleAction[], categories: Category[], payeesList
   const arrow = forwardArrow()
   return actions.map(a => {
     if (a.op === 'set_category') {
-      const cat = findCategoryReference(categories, a.value)
+      const cat = findCategoryReference(categories, String(a.value))
       return cat ? `${arrow} ${cat.name}` : `${arrow} ${t('transactions.category')}`
     }
     if (a.op === 'set_payee') {
@@ -95,6 +95,9 @@ function actionSummary(actions: RuleAction[], categories: Category[], payeesList
     }
     if (a.op === 'append_notes') return `${arrow} ${t('rules.fieldNotes')}: ${a.value}`
     if (a.op === 'ignore') return `${arrow} ${t('rules.ignoreAction')}`
+    if (a.op === 'hide_from_dashboard') return `${arrow} ${t('rules.hideFromDashboardAction')}`
+    if (a.op === 'add_to_group') return `${arrow} ${t('transactions.addToGroup')}`
+    if (a.op === 'link_to_asset') return `${arrow} ${t('assetIncome.linkAction')}`
     return a.op
   }).join('  ') || t('rules.noActions')
 }
@@ -107,14 +110,18 @@ const ACTION_FILTERS = [
   { value: 'set_asset_contribution', label: 'rules.linkInvestmentContribution' },
   { value: 'clear_asset_contribution', label: 'rules.clearInvestmentContribution' },
   { value: 'ignore', label: 'rules.ignoreAction' },
+  { value: 'hide_from_dashboard', label: 'rules.hideFromDashboardAction' },
+  { value: 'add_to_group', label: 'transactions.addToGroup' },
+  { value: 'link_to_asset', label: 'assetIncome.linkAction' },
 ] as const
 
-const FILTER_CONTROL_CLASS = 'h-7 rounded-md border border-border bg-background px-2 text-xs text-foreground focus:outline-none focus-visible:ring-ring/30 focus-visible:ring-[2px]'
+const FILTER_CONTROL_CLASS = 'h-7 min-w-0 max-w-full rounded-md border border-border bg-background px-2 text-xs text-foreground focus:outline-none focus-visible:ring-ring/30 focus-visible:ring-[2px]'
 
 export default function RulesPage() {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const { canWrite } = useWorkspace()
+  const hasModule = useHasModule()
   const { categoryFallbackConfigurable } = useFeatureFlags()
   const [dialogOpen, setDialogOpen] = useState(false)
   const [packsDialogOpen, setPacksDialogOpen] = useState(false)
@@ -144,6 +151,11 @@ export default function RulesPage() {
     queryKey: ['rules'],
     queryFn: rulesApi.list,
   })
+  // Without the assets module the action can't be added, only found on a rule
+  // that already has it.
+  const actionFilters = ACTION_FILTERS.filter(({ value }) =>
+    value !== 'link_to_asset' || hasModule('assets') ||
+    rulesList?.some(rule => rule.actions.some(action => action.op === value)))
 
   const { data: categoriesList } = useQuery({
     queryKey: ['categories'],
@@ -158,6 +170,11 @@ export default function RulesPage() {
   const { data: categoryGroupsList } = useQuery({
     queryKey: ['categoryGroups'],
     queryFn: categoryGroupsApi.list,
+  })
+
+  const { data: allCategoryGroupsList } = useQuery({
+    queryKey: ['categoryGroups', 'management'],
+    queryFn: categoryGroupsApi.listIncludingHidden,
   })
 
   const { data: accountsList } = useQuery({
@@ -353,6 +370,10 @@ export default function RulesPage() {
     () => allCategoriesList ?? categoriesList ?? [],
     [allCategoriesList, categoriesList],
   )
+  const displayCategoryGroups = useMemo(
+    () => allCategoryGroupsList ?? categoryGroupsList ?? [],
+    [allCategoryGroupsList, categoryGroupsList],
+  )
   const payees = useMemo(() => payeesList ?? [], [payeesList])
 
   const [sortBy, setSortBy] = useState<'priority' | 'name' | 'category'>('priority')
@@ -360,7 +381,9 @@ export default function RulesPage() {
   const [search, setSearch] = useState('')
   const [filterCategory, setFilterCategory] = useState('')
   const [filterStatus, setFilterStatus] = useState<'' | 'active' | 'inactive'>('')
-  const [filterAction, setFilterAction] = useState('')
+  const [pickedAction, setFilterAction] = useState('')
+  // An option that is gone (its last rule deleted) no longer filters.
+  const filterAction = actionFilters.some(({ value }) => value === pickedAction) ? pickedAction : ''
 
   const hasFilters = !!(search || filterCategory || filterStatus || filterAction)
 
@@ -378,14 +401,14 @@ export default function RulesPage() {
       // from it, so a rule assigning a hidden category shows that name.
       // Searching over the visible-only list made that rule unfindable by the
       // very name on screen.
-      if (query && !ruleSearchText(rule, displayCategories).includes(query)) return false
+      if (query && !ruleSearchText(rule, displayCategories, displayCategoryGroups).includes(query)) return false
       if (filterCategory && !rule.actions.some(a => a.op === 'set_category' && a.value === filterCategory)) return false
       if (filterStatus === 'active' && !rule.is_active) return false
       if (filterStatus === 'inactive' && rule.is_active) return false
       if (filterAction && !rule.actions.some(a => a.op === filterAction)) return false
       return true
     })
-  }, [rulesList, displayCategories, search, filterCategory, filterStatus, filterAction])
+  }, [rulesList, displayCategories, displayCategoryGroups, search, filterCategory, filterStatus, filterAction])
 
   const sortedRules = useMemo(() => {
     const list = [...filteredRules]
@@ -498,7 +521,7 @@ export default function RulesPage() {
           hint={t('rules.sectionHint')}
           action={
             canWrite ? (
-              <div className="flex gap-2">
+              <div className="flex min-w-0 flex-wrap gap-1 sm:gap-2 max-sm:[&>button]:size-9 max-sm:[&>button]:px-0">
                 <input
                   ref={importInputRef}
                   type="file"
@@ -638,7 +661,7 @@ export default function RulesPage() {
             onChange={(e) => setFilterAction(e.target.value)}
           >
             <option value="">{t('rules.filterAllActions')}</option>
-            {ACTION_FILTERS.map(a => (
+            {actionFilters.map(a => (
               <option key={a.value} value={a.value}>{t(a.label)}</option>
             ))}
           </select>
@@ -698,7 +721,18 @@ export default function RulesPage() {
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground font-mono truncate">
-                      {conditionSummary(rule.conditions, rule.conditions_op, t, (c) => c.field === 'payee_id' ? (payees.find(p => p.id === c.value)?.name ?? String(c.value)) : undefined)}
+                      {conditionSummary(rule.conditions, rule.conditions_op, t, (c) => {
+                        if (c.field === 'payee_id') {
+                          return payees.find(p => p.id === c.value)?.name ?? String(c.value)
+                        }
+                        if (c.field === 'category_id') {
+                          return displayCategories.find(cat => cat.id === c.value)?.name ?? String(c.value)
+                        }
+                        if (c.field === 'category_group_id') {
+                          return displayCategoryGroups.find(g => g.id === c.value)?.name ?? String(c.value)
+                        }
+                        return undefined
+                      })}
                     </p>
                     <p className="text-xs text-emerald-600 font-medium mt-0.5">
                       {actionSummary(rule.actions, displayCategories, payees, assetsList ?? [], t)}
@@ -817,6 +851,7 @@ export default function RulesPage() {
         categories={categories}
         categoryGroups={categoryGroupsList ?? []}
         currentCategories={allCategoriesList ?? []}
+        currentCategoryGroups={allCategoryGroupsList ?? []}
         accounts={accountsList ?? []}
         payees={payees}
         onSave={(data) => {

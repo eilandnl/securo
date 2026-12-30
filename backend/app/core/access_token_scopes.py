@@ -30,6 +30,8 @@ _ROUTE_RESOURCES: dict[str, tuple[str, ...]] = {
         "/api/mortgage-payments",
         "/api/import-logs",
         "/api/reconciliation",
+        # Lists the month's transactions, ids and descriptions included.
+        "/api/dashboard/month-sheet",
     ),
     "categories": ("/api/categories", "/api/category-groups"),
     "payees": ("/api/payees",),
@@ -37,7 +39,7 @@ _ROUTE_RESOURCES: dict[str, tuple[str, ...]] = {
     "budgets": ("/api/budgets",),
     "goals": ("/api/goals",),
     "recurring": ("/api/recurring-transactions",),
-    "assets": ("/api/assets", "/api/asset-groups"),
+    "assets": ("/api/assets", "/api/asset-groups", "/api/price-history"),
     "reports": ("/api/reports", "/api/dashboard"),
     "invoices": ("/api/invoices", "/api/invoice-schedules"),
 }

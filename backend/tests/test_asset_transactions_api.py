@@ -609,11 +609,11 @@ async def test_closed_position_adds_up_with_prices_past_six_decimals(
 
 
 @pytest.mark.asyncio
-async def test_held_ledger_holding_has_no_closed_position(
+async def test_held_ledger_holding_carries_its_partial_sale_result(
     client: AsyncClient, auth_headers: dict, market_asset_api: Asset
 ):
     await _seed_buy(client, auth_headers, market_asset_api)
-    # A partial sale: realized, but the position is still open.
+    # A partial sale: realized, and the open position still has a cost basis.
     r = await client.post(
         f"/api/assets/{market_asset_api.id}/transactions",
         headers=auth_headers,
@@ -621,8 +621,13 @@ async def test_held_ledger_holding_has_no_closed_position(
     )
     assert r.status_code == 201
     body = (await client.get(f"/api/assets/{market_asset_api.id}", headers=auth_headers)).json()
-    for key in ("sold_cost", "sale_proceeds", "average_buy_price", "average_sell_price"):
-        assert body[key] is None
+    assert body["is_sold"] is False
+    assert body["total_invested"] == 2400.0
+    assert body["sold_cost"] == 2400.0
+    assert body["sale_proceeds"] == 2500.0
+    assert body["average_buy_price"] == 480.0
+    assert body["average_sell_price"] == 500.0
+    assert body["realized_gain"] == 100.0
 
 
 @pytest.mark.asyncio
@@ -826,3 +831,36 @@ async def test_buy_by_ticker_opens_a_hand_kept_holding_when_the_only_match_is_an
     assert created is not None and created.connection_id is None and not created.is_archived
     await session.refresh(archived_synced)
     assert archived_synced.units == Decimal("100")
+
+
+@pytest.mark.asyncio
+async def test_trades_of_a_holding_whose_connection_is_gone_can_be_edited_and_deleted(
+    client: AsyncClient, auth_headers: dict, session: AsyncSession,
+    test_user: User, test_workspace, test_connection,
+):
+    """Issue #2460: a synced holding's trades stay with its sync, but once the
+    connection is deleted the archived holding is the user's own."""
+    synced = _ticker_holding(test_user, test_workspace, "10", test_connection.id)
+    orphaned = _ticker_holding(test_user, test_workspace, "10")
+    orphaned.source, orphaned.is_archived = "pluggy", True
+    session.add_all([synced, orphaned])
+    await session.flush()
+    trades = {}
+    for asset in (synced, orphaned):
+        tx = AssetTransaction(
+            asset_id=asset.id, workspace_id=asset.workspace_id, kind="buy",
+            quantity=Decimal("10"), price=Decimal("50"), fee=Decimal("0"),
+            date=date(2026, 1, 1), source="pluggy", external_id=f"trade-{asset.id}",
+        )
+        session.add(tx)
+        await session.flush()
+        trades[asset.id] = tx.id
+    await session.commit()
+
+    r = await client.delete(f"/api/assets/transactions/{trades[synced.id]}", headers=auth_headers)
+    assert r.status_code == 409
+
+    r = await client.patch(f"/api/assets/transactions/{trades[orphaned.id]}", headers=auth_headers, json={"price": 55})
+    assert r.status_code == 200
+    r = await client.delete(f"/api/assets/transactions/{trades[orphaned.id]}", headers=auth_headers)
+    assert r.status_code == 200

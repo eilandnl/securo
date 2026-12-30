@@ -8,6 +8,7 @@ the full numeric correctness of those services.
 import uuid
 from datetime import date, timedelta
 from decimal import Decimal
+from unittest.mock import AsyncMock
 
 import pytest
 import pytest_asyncio
@@ -16,9 +17,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 # Importing this package registers all tools into mcp_server.registry.REGISTRY.
 import mcp_server.tools  # noqa: F401
 from app.models.account import Account
+from app.models.category_group import CategoryGroup
 from app.models.transaction import Transaction
+from app.models.workspace import Workspace
 from app.schemas.account import AccountCreate
-from app.services import account_service
+from app.schemas.budget import BudgetVsActual
+from app.schemas.goal import GoalCreate
+from app.services import account_service, budget_service, goal_service
 from mcp_server.auth import CallContext
 from mcp_server.registry import REGISTRY
 
@@ -357,6 +362,68 @@ async def test_list_goals_empty(session: AsyncSession, ctx: CallContext):
     assert r["total"] == 0
 
 
+async def test_list_goals_returns_deadline_and_progress(
+    session: AsyncSession, ctx: CallContext, test_workspace: Workspace
+):
+    target_date = date(2027, 3, 31)
+    await goal_service.create_goal(
+        session,
+        test_workspace.id,
+        ctx.user_id,
+        GoalCreate(
+            name="Japan trip",
+            target_amount=Decimal("4000.00"),
+            current_amount=Decimal("1000.00"),
+            currency="USD",
+            target_date=target_date,
+        ),
+    )
+    handler = REGISTRY["list_goals"].handler
+    r = await handler(session=session, ctx=ctx)
+    assert r["total"] == 1
+    item = r["items"][0]
+    assert item["name"] == "Japan trip"
+    assert item["deadline"] == target_date.isoformat()
+    assert item["progress_pct"] == pytest.approx(25.0)
+
+
+@pytest.mark.parametrize(
+    ("budget", "spent", "expected_budget", "remaining"),
+    [
+        ("10.10", "3.05", 10.10, 7.05),
+        ("10", "10", 10, 0),
+        ("10", "12", 10, -2),
+        ("10", "0", 10, 10),
+        ("0", "0", None, None),
+        ("0", "35", None, None),
+        (None, "5", None, None),
+    ],
+)
+async def test_budget_remaining(
+    session, ctx, monkeypatch, budget, spent, expected_budget, remaining
+):
+    row = BudgetVsActual(
+        category_id=uuid.uuid4(),
+        category_name="Dining",
+        category_icon="fork",
+        category_color="#000000",
+        budget_amount=Decimal(budget) if budget is not None else None,
+        budget_cleared=budget == "0",
+        actual_amount=Decimal(spent),
+    )
+    monkeypatch.setattr(budget_service, "get_budget_vs_actual", AsyncMock(return_value=[row]))
+
+    result = await REGISTRY["get_budget_vs_actual"].handler(session=session, ctx=ctx)
+
+    (item,) = result["items"]
+    assert item["category_id"] == str(row.category_id)
+    assert item["category_name"] == row.category_name
+    assert item["currency"] is None
+    assert item["remaining"] == remaining
+    assert item["actual_amount"] == float(spent)
+    assert item["budget_amount"] == expected_budget
+
+
 async def test_list_budgets_empty(session: AsyncSession, ctx: CallContext):
     handler = REGISTRY["list_budgets"].handler
     r = await handler(session=session, ctx=ctx)
@@ -494,6 +561,36 @@ async def test_list_categories(session: AsyncSession, ctx: CallContext, test_cat
     # Check the IDs round-trip as strings (LLM consumes via JSON).
     for c in result["items"]:
         uuid.UUID(c["id"])  # raises if not a UUID
+
+
+async def test_list_categories_reports_groups(
+    session: AsyncSession, ctx: CallContext, test_user, test_workspace, test_categories
+):
+    def group(name: str, **kwargs) -> CategoryGroup:
+        kwargs.setdefault("workspace_id", test_workspace.id)
+        return CategoryGroup(id=uuid.uuid4(), user_id=test_user.id, name=name, **kwargs)
+
+    other = Workspace(id=uuid.uuid4(), name="Other", created_by_user_id=test_user.id)
+    session.add(other)
+    await session.flush()
+    food = group("Food")
+    empty = group("Empty")
+    hidden = group("Hidden", is_system=True, is_hidden=True)
+    foreign = group("Foreign", workspace_id=other.id)
+    session.add_all([food, empty, hidden, foreign])
+    await session.flush()
+    grouped, in_hidden, ungrouped = test_categories
+    grouped.group_id = food.id
+    in_hidden.group_id = hidden.id
+    await session.commit()
+
+    result = await REGISTRY["list_categories"].handler(session=session, ctx=ctx)
+
+    assert result["category_groups"] == {str(food.id): "Food", str(empty.id): "Empty"}
+    by_id = {c["id"]: (c["group_id"], c["group_name"]) for c in result["items"]}
+    assert by_id[str(grouped.id)] == (str(food.id), "Food")
+    assert by_id[str(ungrouped.id)] == (None, None)
+    assert str(in_hidden.id) not in by_id
 
 
 async def test_list_payees_empty(session: AsyncSession, ctx: CallContext):

@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { CalendarClock, CalendarRange, ChartArea, ChartBarDecreasing, ChartColumnBig, ChartPie, ChartSpline, Sigma, CreditCard, FileClock, Flag, Gauge, HandCoins, Hourglass, LayoutList, Network, PiggyBank, Receipt, Repeat, Scale, Sparkles, Table2, Tags, Target, TrendingUp, Wallet } from 'lucide-react'
+import { CalendarClock, CalendarRange, ChartArea, ChartBarDecreasing, ChartColumnBig, ChartSpline, Sigma, CreditCard, FileClock, Flag, Gauge, HandCoins, Hourglass, LayoutList, Network, PiggyBank, Receipt, Repeat, Scale, Sparkles, Table2, Tags, Target, TrendingUp, Wallet } from 'lucide-react'
 
 import type { ModuleId } from '@/lib/modules'
 import type { InstalledPlugin, LocalizedText, PluginReportDefinition, PluginWidgetDefinition } from '@/types'
@@ -33,7 +33,7 @@ const CHART_ICONS: Record<PluginReportDefinition['chart'], LucideIcon> = {
   bar: ChartColumnBig,
   line: ChartSpline,
   area: ChartArea,
-  pie: ChartPie,
+  pie: ChartBarDecreasing,
   table: Table2,
 }
 
@@ -138,6 +138,7 @@ export const DASHBOARD_WIDGETS: WidgetEntry[] = [
   { id: 'receivables-aging', titleKey: 'widgets.aging.title', descriptionKey: 'widgets.aging.hint', icon: Hourglass, span: 4, minSpan: 4, optional: true, requires: 'invoices' },
   { id: 'invoices-due', titleKey: 'widgets.invoicesDue.title', descriptionKey: 'widgets.invoicesDue.hint', icon: FileClock, span: 6, minSpan: 4, optional: true, requires: 'invoices' },
   { id: 'recurring-revenue', titleKey: 'widgets.recurringRevenue.title', descriptionKey: 'widgets.recurringRevenue.hint', icon: Repeat, span: 4, minSpan: 4, optional: true, requires: 'invoices' },
+  { id: 'card-subscriptions', titleKey: 'cardRecurring.subscriptions', descriptionKey: 'cardRecurring.description', icon: Repeat, span: 4, minSpan: 4, optional: true, requires: 'recurring' },
 ]
 
 export const REPORTS: LibraryEntry[] = [

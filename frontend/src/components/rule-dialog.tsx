@@ -463,6 +463,7 @@ export function RuleDialog({
   categories: Category[]
   categoryGroups: CategoryGroup[]
   currentCategories?: Category[]
+  currentCategoryGroups?: CategoryGroup[]
   accounts: { id: string; name: string; display_name?: string | null }[]
   payees: Payee[]
   onSave: (data: Partial<Rule>) => void
@@ -844,7 +845,7 @@ export function RuleDialog({
                         <>
                           <select
                             className={`${SELECT_CLASS} w-full min-w-0 sm:w-0 sm:flex-1`}
-                            value={action.value}
+                            value={typeof action.value === 'string' ? action.value : ''}
                             onChange={(e) => updateAction(i, 'value', e.target.value)}
                             required
                           >
@@ -860,7 +861,7 @@ export function RuleDialog({
                       ) : action.op === 'set_category' ? (
                         <div className="w-full min-w-0 sm:w-0 sm:flex-1">
                           <CategorySelect
-                            value={action.value}
+                            value={typeof action.value === 'string' ? action.value : ''}
                             onChange={(val) => updateAction(i, 'value', val)}
                             categories={categories}
                             groups={categoryGroups}
@@ -875,7 +876,7 @@ export function RuleDialog({
                       ) : action.op === 'set_payee' ? (
                         <select
                           className={`${SELECT_CLASS} w-full min-w-0 sm:w-0 sm:flex-1`}
-                          value={action.value}
+                          value={typeof action.value === 'string' ? action.value : ''}
                           onChange={(e) => updateAction(i, 'value', e.target.value)}
                           required
                         >
@@ -887,7 +888,7 @@ export function RuleDialog({
                       ) : (
                         <Input
                           className="h-8 w-full min-w-0 text-sm aria-invalid:border-input aria-invalid:ring-0 dark:aria-invalid:ring-0 sm:w-0 sm:flex-1"
-                          value={action.value}
+                          value={typeof action.value === 'string' ? action.value : ''}
                           onChange={(e) => updateAction(i, 'value', e.target.value)}
                           placeholder={
                             action.op === 'set_description'
